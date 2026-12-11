@@ -1,0 +1,488 @@
+[
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap+auth",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 947,
+  "accepted_altered": 1053,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 81,
+  "accepted_altered": 1919,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 75,
+  "accepted_altered": 1925,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 137,
+  "accepted_altered": 1863,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "scap",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 743,
+  "accepted_altered": 1257,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "payroll",
+  "system": "json_compact",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap+auth",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 743,
+  "accepted_altered": 1257,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 93,
+  "accepted_altered": 1907,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 246,
+  "accepted_altered": 1754,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 1915,
+  "accepted_altered": 85,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "scap",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 703,
+  "accepted_altered": 1297,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "incident",
+  "system": "json_compact",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap+auth",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 2000,
+  "accepted_altered": 0,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 195,
+  "accepted_altered": 1805,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 108,
+  "accepted_altered": 1892,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 855,
+  "accepted_altered": 1145,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 855,
+  "accepted_altered": 1145,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "scap",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "substitute",
+  "trials": 2000,
+  "rejected": 405,
+  "accepted_altered": 1595,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "replay",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "reorder",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "drop_middle",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "truncate_tail",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ },
+ {
+  "workload": "research",
+  "system": "json_compact",
+  "mutation": "forge_append",
+  "trials": 2000,
+  "rejected": 0,
+  "accepted_altered": 2000,
+  "accepted_identical": 0
+ }
+]

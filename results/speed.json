@@ -1,0 +1,107 @@
+[
+ {
+  "workload": "payroll",
+  "config": "schema_only",
+  "records": 1326,
+  "enc_us_per_rec": 7.965105580677106,
+  "dec_us_per_rec": 22.07863650075728
+ },
+ {
+  "workload": "payroll",
+  "config": "+delta",
+  "records": 1326,
+  "enc_us_per_rec": 7.494460030164419,
+  "dec_us_per_rec": 18.584050527907536
+ },
+ {
+  "workload": "payroll",
+  "config": "+aliases",
+  "records": 1326,
+  "enc_us_per_rec": 8.178305429876929,
+  "dec_us_per_rec": 18.16586576167395
+ },
+ {
+  "workload": "payroll",
+  "config": "+auth",
+  "records": 1326,
+  "enc_us_per_rec": 9.948677978902058,
+  "dec_us_per_rec": 20.75413197587064
+ },
+ {
+  "workload": "payroll",
+  "config": "json_compact_roundtrip",
+  "records": 1326,
+  "enc_us_per_rec": null,
+  "dec_us_per_rec": 5.088633484166917
+ },
+ {
+  "workload": "incident",
+  "config": "schema_only",
+  "records": 814,
+  "enc_us_per_rec": 8.848873464389827,
+  "dec_us_per_rec": 25.008717444714875
+ },
+ {
+  "workload": "incident",
+  "config": "+delta",
+  "records": 814,
+  "enc_us_per_rec": 8.423863636383775,
+  "dec_us_per_rec": 21.74525798524181
+ },
+ {
+  "workload": "incident",
+  "config": "+aliases",
+  "records": 814,
+  "enc_us_per_rec": 9.293778869792202,
+  "dec_us_per_rec": 21.813756756743054
+ },
+ {
+  "workload": "incident",
+  "config": "+auth",
+  "records": 814,
+  "enc_us_per_rec": 11.286162162152179,
+  "dec_us_per_rec": 24.868522112998782
+ },
+ {
+  "workload": "incident",
+  "config": "json_compact_roundtrip",
+  "records": 814,
+  "enc_us_per_rec": null,
+  "dec_us_per_rec": 5.111328009806771
+ },
+ {
+  "workload": "research",
+  "config": "schema_only",
+  "records": 820,
+  "enc_us_per_rec": 13.060914634153749,
+  "dec_us_per_rec": 37.985836585346256
+ },
+ {
+  "workload": "research",
+  "config": "+delta",
+  "records": 820,
+  "enc_us_per_rec": 12.588341463427009,
+  "dec_us_per_rec": 35.01991219512386
+ },
+ {
+  "workload": "research",
+  "config": "+aliases",
+  "records": 820,
+  "enc_us_per_rec": 13.495007317071835,
+  "dec_us_per_rec": 36.71362439023397
+ },
+ {
+  "workload": "research",
+  "config": "+auth",
+  "records": 820,
+  "enc_us_per_rec": 16.169331707325586,
+  "dec_us_per_rec": 41.31565365851868
+ },
+ {
+  "workload": "research",
+  "config": "json_compact_roundtrip",
+  "records": 820,
+  "enc_us_per_rec": null,
+  "dec_us_per_rec": 5.886067073148053
+ }
+]

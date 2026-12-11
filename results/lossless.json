@@ -1,0 +1,158 @@
+{
+ "payroll/d0a0t0": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d0a0t1": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d0a1t0": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d0a1t1": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d1a0t0": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d1a0t1": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d1a1t0": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/d1a1t1": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "payroll/json_compact": {
+  "records": 1326,
+  "exact": 1326
+ },
+ "incident/d0a0t0": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d0a0t1": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d0a1t0": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d0a1t1": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d1a0t0": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d1a0t1": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d1a1t0": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/d1a1t1": {
+  "records": 814,
+  "exact": 814
+ },
+ "incident/json_compact": {
+  "records": 814,
+  "exact": 814
+ },
+ "research/d0a0t0": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d0a0t1": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d0a1t0": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d0a1t1": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d1a0t0": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d1a0t1": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d1a1t0": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/d1a1t1": {
+  "records": 820,
+  "exact": 820
+ },
+ "research/json_compact": {
+  "records": 820,
+  "exact": 820
+ },
+ "random/d0a0t0": {
+  "streams": 1250,
+  "records": 19426,
+  "exact": 19426,
+  "errors": 0
+ },
+ "random/d0a0t1": {
+  "streams": 1250,
+  "records": 19325,
+  "exact": 19325,
+  "errors": 0
+ },
+ "random/d0a1t0": {
+  "streams": 1250,
+  "records": 18464,
+  "exact": 18464,
+  "errors": 0
+ },
+ "random/d0a1t1": {
+  "streams": 1250,
+  "records": 19783,
+  "exact": 19783,
+  "errors": 0
+ },
+ "random/d1a0t0": {
+  "streams": 1250,
+  "records": 19664,
+  "exact": 19664,
+  "errors": 0
+ },
+ "random/d1a0t1": {
+  "streams": 1250,
+  "records": 19542,
+  "exact": 19542,
+  "errors": 0
+ },
+ "random/d1a1t0": {
+  "streams": 1250,
+  "records": 19032,
+  "exact": 19032,
+  "errors": 0
+ },
+ "random/d1a1t1": {
+  "streams": 1250,
+  "records": 19533,
+  "exact": 19533,
+  "errors": 0
+ }
+}

@@ -1,0 +1,4322 @@
+[
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 158,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 158,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 158,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 158,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 158,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 158,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 158,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 158,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 158,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 158,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 158,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 158,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 158,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 158,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 158,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 158,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 131,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 131,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 131,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 131,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 131,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 131,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 131,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 131,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 131,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 131,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 131,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 131,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 131,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 131,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 131,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 131,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 151,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 151,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 151,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 151,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 151,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 151,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 151,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 151,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 151,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 151,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 151,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 151,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 151,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 151,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 151,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 151,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 115,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 115,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 115,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 115,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 115,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 115,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 115,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 115,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 115,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 115,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 115,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 115,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 115,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 115,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 115,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 115,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 135,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 135,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 135,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 135,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 135,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 135,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 135,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 135,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 135,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 135,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 135,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 135,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 135,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 135,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 135,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 135,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 124,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 124,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 124,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 124,
+  "break_even": 9
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 124,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 124,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 124,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 124,
+  "break_even": 9
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 124,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 124,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 124,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 124,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 124,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 124,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 124,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 124,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 97,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 97,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 97,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 97,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 97,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 97,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 97,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 97,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 97,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 97,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 97,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 97,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 97,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 97,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 97,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 97,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 165,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 165,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 165,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 165,
+  "break_even": 9
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 165,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 165,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 165,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 165,
+  "break_even": 9
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 165,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 165,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 165,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 165,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 165,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 165,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 165,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 165,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 121,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 121,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 121,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 121,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 121,
+  "break_even": 11
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 121,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 121,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 121,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 121,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 121,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 121,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 121,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 121,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 121,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 121,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 121,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 129,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 129,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 129,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 129,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 129,
+  "break_even": 11
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 129,
+  "break_even": 6
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 129,
+  "break_even": 7
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 129,
+  "break_even": 10
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 129,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 129,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 129,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 129,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 129,
+  "break_even": 2
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 129,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 129,
+  "break_even": 1
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 129,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 126,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 126,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 126,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 126,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 126,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 126,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 126,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 126,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 126,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 126,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 126,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 126,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 126,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 126,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 126,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 126,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 62,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 62,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 62,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 62,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 62,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 62,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 62,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 62,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 62,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 62,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 62,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 62,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 62,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 62,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 62,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 62,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 79,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 79,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 79,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 79,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 79,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 79,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 79,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 79,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 79,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 79,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 79,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 79,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 79,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 79,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 79,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 79,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 110,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 110,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 110,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 110,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 110,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 110,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 110,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 110,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 110,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 110,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 110,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 110,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 110,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 110,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 110,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 110,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 55,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 55,
+  "break_even": 6
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 55,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 55,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 55,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 55,
+  "break_even": 6
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 55,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 55,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 55,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 55,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 55,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 55,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 55,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 55,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 55,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 55,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 70,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 70,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 70,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 70,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 70,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 70,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 70,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 70,
+  "break_even": 7
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 70,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 70,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 70,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 70,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 70,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 70,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 70,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 70,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 69,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 69,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 69,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 69,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 69,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 69,
+  "break_even": 4
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 69,
+  "break_even": 5
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 69,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 69,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 69,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 69,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 69,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 69,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 69,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 69,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 69,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 65,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 65,
+  "break_even": 6
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 65,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 65,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 65,
+  "break_even": 11
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 65,
+  "break_even": 6
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 65,
+  "break_even": 8
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 65,
+  "break_even": 10
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 65,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 65,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 65,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 65,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 65,
+  "break_even": 2
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 65,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 65,
+  "break_even": 1
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 65,
+  "break_even": 2
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 63,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 63,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 63,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 63,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 63,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 63,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 63,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 63,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 63,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 63,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 63,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 63,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 63,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 63,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 63,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 63,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 84,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 84,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 84,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 84,
+  "break_even": 18
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 84,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 84,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 84,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 84,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 84,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 84,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 84,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 84,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 84,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 84,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 84,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 84,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 60,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 60,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 60,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 60,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 60,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 60,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 60,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 60,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 60,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 60,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 60,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 60,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 60,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 60,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 60,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 60,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 71,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 71,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 71,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 120,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 120,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 120,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 120,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 120,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 120,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 120,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 120,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 120,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 120,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 120,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 120,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 120,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 120,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 120,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 120,
+  "break_even": 4
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 88,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 88,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 88,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 88,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 88,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 88,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 88,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 88,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 88,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 88,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 88,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 88,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 88,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 88,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 88,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 88,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 107,
+  "break_even": 2
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 107,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 107,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 111,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 111,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 111,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 111,
+  "break_even": 17
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 111,
+  "break_even": 14
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 111,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 111,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 111,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 111,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 111,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 111,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 111,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 111,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 111,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 111,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 111,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 74,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 74,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 74,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 74,
+  "break_even": 18
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 74,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 74,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 74,
+  "break_even": 10
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 74,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 74,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 74,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 74,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 74,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 74,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 74,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 74,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 74,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 42,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 42,
+  "break_even": 8
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 42,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 42,
+  "break_even": 18
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 42,
+  "break_even": 15
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 42,
+  "break_even": 7
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 42,
+  "break_even": 11
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": true,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 42,
+  "break_even": 16
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_compact",
+  "n_msgs": 42,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "json_pretty",
+  "n_msgs": 42,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "aacp_style",
+  "n_msgs": 42,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap",
+  "baseline": "accp_style",
+  "n_msgs": 42,
+  "break_even": 5
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_compact",
+  "n_msgs": 42,
+  "break_even": 3
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "json_pretty",
+  "n_msgs": 42,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "aacp_style",
+  "n_msgs": 42,
+  "break_even": 1
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "spec": false,
+  "format": "scap_alias",
+  "baseline": "accp_style",
+  "n_msgs": 42,
+  "break_even": 5
+ }
+]

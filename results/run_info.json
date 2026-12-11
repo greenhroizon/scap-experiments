@@ -1,0 +1,39 @@
+{
+ "started": "2026-12-11T08:46:17+00:00",
+ "provider": "OpenRouter (free models)",
+ "python": "3.12.16",
+ "platform": "linux",
+ "models": [
+  "meta/muse-ember-1.1:free"
+ ],
+ "model_probe": [],
+ "key_limits": {
+  "is_free_tier": true,
+  "limit": null,
+  "limit_remaining": null,
+  "usage": 0,
+  "free_model_daily_requests": {
+   "used": 532,
+   "limit": 50,
+   "remaining": 0
+  },
+  "rate_limit": {
+   "requests": -1,
+   "interval": "10s",
+   "note": "This field is deprecated and safe to ignore."
+  }
+ },
+ "questions_per_seed": 4,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "requests_planned_per_model": 504,
+ "rpm_total": 16.0,
+ "llm_status": {
+  "meta/muse-ember-1.1:free": "complete"
+ },
+ "llm_complete": true,
+ "finished": "2026-12-11T08:52:04+00:00"
+}

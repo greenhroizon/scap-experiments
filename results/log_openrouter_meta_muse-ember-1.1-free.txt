@@ -1,0 +1,34 @@
+=== run started 2026-12-11T08:49:41 ===
+payroll-2-3-aacp_style-num True
+payroll-2-3-accp_style-num True
+payroll-2-3-scap-num True
+payroll-2-3-scap_alias-num True
+incident-2-3-json_pretty True
+incident-2-3-json_compact True
+incident-2-3-natural_language True
+incident-2-3-aacp_style True
+incident-2-3-accp_style True
+incident-2-3-scap True
+incident-2-3-scap_alias True
+incident-2-3-json_pretty-num True
+incident-2-3-json_compact-num True
+incident-2-3-natural_language-num True
+incident-2-3-aacp_style-num True
+incident-2-3-accp_style-num True
+incident-2-3-scap-num True
+incident-2-3-scap_alias-num True
+research-2-3-json_pretty True
+research-2-3-json_compact True
+research-2-3-natural_language True
+research-2-3-aacp_style False
+research-2-3-accp_style False
+research-2-3-scap False
+research-2-3-scap_alias False
+research-2-3-json_pretty-num True
+research-2-3-json_compact-num True
+research-2-3-natural_language-num True
+research-2-3-aacp_style-num False
+research-2-3-accp_style-num True
+research-2-3-scap-num True
+research-2-3-scap_alias-num True
+remaining items for openrouter_meta_muse-ember-1.1-free: 0

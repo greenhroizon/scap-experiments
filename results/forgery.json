@@ -1,0 +1,6 @@
+{
+ "trials": 1000000,
+ "accepted": 0,
+ "expected": 0.059604644775390625,
+ "tag_bits": 24
+}

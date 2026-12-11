@@ -1,0 +1,962 @@
+[
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "config": "schema_only",
+  "bytes": 11474,
+  "tok_cl100k_base": 5367,
+  "tok_o200k_base": 5350
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "config": "+delta",
+  "bytes": 7091,
+  "tok_cl100k_base": 3882,
+  "tok_o200k_base": 3664
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "config": "+aliases",
+  "bytes": 6060,
+  "tok_cl100k_base": 3686,
+  "tok_o200k_base": 3471
+ },
+ {
+  "workload": "payroll",
+  "seed": 0,
+  "config": "+auth",
+  "bytes": 7174,
+  "tok_cl100k_base": 4430,
+  "tok_o200k_base": 4225
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "config": "schema_only",
+  "bytes": 9702,
+  "tok_cl100k_base": 4482,
+  "tok_o200k_base": 4468
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "config": "+delta",
+  "bytes": 6068,
+  "tok_cl100k_base": 3261,
+  "tok_o200k_base": 3080
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "config": "+aliases",
+  "bytes": 5322,
+  "tok_cl100k_base": 3104,
+  "tok_o200k_base": 2924
+ },
+ {
+  "workload": "payroll",
+  "seed": 1,
+  "config": "+auth",
+  "bytes": 6247,
+  "tok_cl100k_base": 3721,
+  "tok_o200k_base": 3549
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "config": "schema_only",
+  "bytes": 10969,
+  "tok_cl100k_base": 5140,
+  "tok_o200k_base": 5135
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "config": "+delta",
+  "bytes": 6959,
+  "tok_cl100k_base": 3793,
+  "tok_o200k_base": 3596
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "config": "+aliases",
+  "bytes": 5927,
+  "tok_cl100k_base": 3601,
+  "tok_o200k_base": 3406
+ },
+ {
+  "workload": "payroll",
+  "seed": 2,
+  "config": "+auth",
+  "bytes": 6992,
+  "tok_cl100k_base": 4294,
+  "tok_o200k_base": 4108
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "config": "schema_only",
+  "bytes": 8508,
+  "tok_cl100k_base": 3921,
+  "tok_o200k_base": 3909
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "config": "+delta",
+  "bytes": 5314,
+  "tok_cl100k_base": 2835,
+  "tok_o200k_base": 2677
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "config": "+aliases",
+  "bytes": 4621,
+  "tok_cl100k_base": 2700,
+  "tok_o200k_base": 2544
+ },
+ {
+  "workload": "payroll",
+  "seed": 3,
+  "config": "+auth",
+  "bytes": 5434,
+  "tok_cl100k_base": 3246,
+  "tok_o200k_base": 3092
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "config": "schema_only",
+  "bytes": 9925,
+  "tok_cl100k_base": 4599,
+  "tok_o200k_base": 4592
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "config": "+delta",
+  "bytes": 6367,
+  "tok_cl100k_base": 3418,
+  "tok_o200k_base": 3240
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "config": "+aliases",
+  "bytes": 5459,
+  "tok_cl100k_base": 3259,
+  "tok_o200k_base": 3082
+ },
+ {
+  "workload": "payroll",
+  "seed": 4,
+  "config": "+auth",
+  "bytes": 6412,
+  "tok_cl100k_base": 3918,
+  "tok_o200k_base": 3744
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "config": "schema_only",
+  "bytes": 9191,
+  "tok_cl100k_base": 4234,
+  "tok_o200k_base": 4222
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "config": "+delta",
+  "bytes": 5869,
+  "tok_cl100k_base": 3124,
+  "tok_o200k_base": 2947
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "config": "+aliases",
+  "bytes": 5069,
+  "tok_cl100k_base": 2967,
+  "tok_o200k_base": 2793
+ },
+ {
+  "workload": "payroll",
+  "seed": 5,
+  "config": "+auth",
+  "bytes": 5945,
+  "tok_cl100k_base": 3567,
+  "tok_o200k_base": 3398
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "config": "schema_only",
+  "bytes": 7184,
+  "tok_cl100k_base": 3297,
+  "tok_o200k_base": 3296
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "config": "+delta",
+  "bytes": 4615,
+  "tok_cl100k_base": 2428,
+  "tok_o200k_base": 2308
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "config": "+aliases",
+  "bytes": 3994,
+  "tok_cl100k_base": 2318,
+  "tok_o200k_base": 2198
+ },
+ {
+  "workload": "payroll",
+  "seed": 6,
+  "config": "+auth",
+  "bytes": 4681,
+  "tok_cl100k_base": 2769,
+  "tok_o200k_base": 2650
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "config": "schema_only",
+  "bytes": 12003,
+  "tok_cl100k_base": 5635,
+  "tok_o200k_base": 5623
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "config": "+delta",
+  "bytes": 7398,
+  "tok_cl100k_base": 4074,
+  "tok_o200k_base": 3853
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "config": "+aliases",
+  "bytes": 6376,
+  "tok_cl100k_base": 3858,
+  "tok_o200k_base": 3644
+ },
+ {
+  "workload": "payroll",
+  "seed": 7,
+  "config": "+auth",
+  "bytes": 7539,
+  "tok_cl100k_base": 4633,
+  "tok_o200k_base": 4431
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "config": "schema_only",
+  "bytes": 8948,
+  "tok_cl100k_base": 4120,
+  "tok_o200k_base": 4121
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "config": "+delta",
+  "bytes": 5521,
+  "tok_cl100k_base": 2975,
+  "tok_o200k_base": 2828
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "config": "+aliases",
+  "bytes": 4826,
+  "tok_cl100k_base": 2839,
+  "tok_o200k_base": 2692
+ },
+ {
+  "workload": "payroll",
+  "seed": 8,
+  "config": "+auth",
+  "bytes": 5681,
+  "tok_cl100k_base": 3411,
+  "tok_o200k_base": 3273
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "config": "schema_only",
+  "bytes": 9559,
+  "tok_cl100k_base": 4411,
+  "tok_o200k_base": 4402
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "config": "+delta",
+  "bytes": 6066,
+  "tok_cl100k_base": 3224,
+  "tok_o200k_base": 3053
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "config": "+aliases",
+  "bytes": 5244,
+  "tok_cl100k_base": 3072,
+  "tok_o200k_base": 2902
+ },
+ {
+  "workload": "payroll",
+  "seed": 9,
+  "config": "+auth",
+  "bytes": 6155,
+  "tok_cl100k_base": 3667,
+  "tok_o200k_base": 3501
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "config": "schema_only",
+  "bytes": 13666,
+  "tok_cl100k_base": 5115,
+  "tok_o200k_base": 5064
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "config": "+delta",
+  "bytes": 9370,
+  "tok_cl100k_base": 3575,
+  "tok_o200k_base": 3433
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "config": "+aliases",
+  "bytes": 8002,
+  "tok_cl100k_base": 3374,
+  "tok_o200k_base": 3278
+ },
+ {
+  "workload": "incident",
+  "seed": 0,
+  "config": "+auth",
+  "bytes": 8892,
+  "tok_cl100k_base": 3959,
+  "tok_o200k_base": 3868
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "config": "schema_only",
+  "bytes": 6805,
+  "tok_cl100k_base": 2493,
+  "tok_o200k_base": 2469
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "config": "+delta",
+  "bytes": 4731,
+  "tok_cl100k_base": 1752,
+  "tok_o200k_base": 1684
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "config": "+aliases",
+  "bytes": 4255,
+  "tok_cl100k_base": 1676,
+  "tok_o200k_base": 1630
+ },
+ {
+  "workload": "incident",
+  "seed": 1,
+  "config": "+auth",
+  "bytes": 4697,
+  "tok_cl100k_base": 1989,
+  "tok_o200k_base": 1947
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "config": "schema_only",
+  "bytes": 8627,
+  "tok_cl100k_base": 3313,
+  "tok_o200k_base": 3277
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "config": "+delta",
+  "bytes": 5725,
+  "tok_cl100k_base": 2259,
+  "tok_o200k_base": 2159
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "config": "+aliases",
+  "bytes": 5141,
+  "tok_cl100k_base": 2166,
+  "tok_o200k_base": 2098
+ },
+ {
+  "workload": "incident",
+  "seed": 2,
+  "config": "+auth",
+  "bytes": 5702,
+  "tok_cl100k_base": 2534,
+  "tok_o200k_base": 2468
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "config": "schema_only",
+  "bytes": 11665,
+  "tok_cl100k_base": 4420,
+  "tok_o200k_base": 4372
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "config": "+delta",
+  "bytes": 8017,
+  "tok_cl100k_base": 3085,
+  "tok_o200k_base": 2966
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "config": "+aliases",
+  "bytes": 6891,
+  "tok_cl100k_base": 2940,
+  "tok_o200k_base": 2859
+ },
+ {
+  "workload": "incident",
+  "seed": 3,
+  "config": "+auth",
+  "bytes": 7648,
+  "tok_cl100k_base": 3439,
+  "tok_o200k_base": 3361
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "config": "schema_only",
+  "bytes": 12177,
+  "tok_cl100k_base": 4494,
+  "tok_o200k_base": 4454
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "config": "+delta",
+  "bytes": 8212,
+  "tok_cl100k_base": 3107,
+  "tok_o200k_base": 2976
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "config": "+aliases",
+  "bytes": 7258,
+  "tok_cl100k_base": 2949,
+  "tok_o200k_base": 2858
+ },
+ {
+  "workload": "incident",
+  "seed": 4,
+  "config": "+auth",
+  "bytes": 8036,
+  "tok_cl100k_base": 3466,
+  "tok_o200k_base": 3380
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "config": "schema_only",
+  "bytes": 6128,
+  "tok_cl100k_base": 2300,
+  "tok_o200k_base": 2281
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "config": "+delta",
+  "bytes": 4188,
+  "tok_cl100k_base": 1597,
+  "tok_o200k_base": 1545
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "config": "+aliases",
+  "bytes": 3699,
+  "tok_cl100k_base": 1526,
+  "tok_o200k_base": 1487
+ },
+ {
+  "workload": "incident",
+  "seed": 5,
+  "config": "+auth",
+  "bytes": 4092,
+  "tok_cl100k_base": 1786,
+  "tok_o200k_base": 1749
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "config": "schema_only",
+  "bytes": 7647,
+  "tok_cl100k_base": 2913,
+  "tok_o200k_base": 2884
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "config": "+delta",
+  "bytes": 5042,
+  "tok_cl100k_base": 1982,
+  "tok_o200k_base": 1902
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "config": "+aliases",
+  "bytes": 4579,
+  "tok_cl100k_base": 1915,
+  "tok_o200k_base": 1860
+ },
+ {
+  "workload": "incident",
+  "seed": 6,
+  "config": "+auth",
+  "bytes": 5077,
+  "tok_cl100k_base": 2253,
+  "tok_o200k_base": 2200
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "config": "schema_only",
+  "bytes": 7918,
+  "tok_cl100k_base": 2923,
+  "tok_o200k_base": 2894
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "config": "+delta",
+  "bytes": 5504,
+  "tok_cl100k_base": 2067,
+  "tok_o200k_base": 1985
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "config": "+aliases",
+  "bytes": 4922,
+  "tok_cl100k_base": 1981,
+  "tok_o200k_base": 1927
+ },
+ {
+  "workload": "incident",
+  "seed": 7,
+  "config": "+auth",
+  "bytes": 5427,
+  "tok_cl100k_base": 2305,
+  "tok_o200k_base": 2256
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "config": "schema_only",
+  "bytes": 7729,
+  "tok_cl100k_base": 2880,
+  "tok_o200k_base": 2853
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "config": "+delta",
+  "bytes": 5165,
+  "tok_cl100k_base": 2016,
+  "tok_o200k_base": 1930
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "config": "+aliases",
+  "bytes": 4585,
+  "tok_cl100k_base": 1919,
+  "tok_o200k_base": 1863
+ },
+ {
+  "workload": "incident",
+  "seed": 8,
+  "config": "+auth",
+  "bytes": 5076,
+  "tok_cl100k_base": 2254,
+  "tok_o200k_base": 2199
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "config": "schema_only",
+  "bytes": 7402,
+  "tok_cl100k_base": 2648,
+  "tok_o200k_base": 2626
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "config": "+delta",
+  "bytes": 5248,
+  "tok_cl100k_base": 1897,
+  "tok_o200k_base": 1830
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "config": "+aliases",
+  "bytes": 4689,
+  "tok_cl100k_base": 1820,
+  "tok_o200k_base": 1778
+ },
+ {
+  "workload": "incident",
+  "seed": 9,
+  "config": "+auth",
+  "bytes": 5152,
+  "tok_cl100k_base": 2127,
+  "tok_o200k_base": 2088
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "config": "schema_only",
+  "bytes": 15241,
+  "tok_cl100k_base": 3279,
+  "tok_o200k_base": 3277
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "config": "+delta",
+  "bytes": 14111,
+  "tok_cl100k_base": 2998,
+  "tok_o200k_base": 2952
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "config": "+aliases",
+  "bytes": 13836,
+  "tok_cl100k_base": 2884,
+  "tok_o200k_base": 2838
+ },
+ {
+  "workload": "research",
+  "seed": 0,
+  "config": "+auth",
+  "bytes": 14285,
+  "tok_cl100k_base": 3180,
+  "tok_o200k_base": 3134
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "config": "schema_only",
+  "bytes": 18858,
+  "tok_cl100k_base": 4210,
+  "tok_o200k_base": 4193
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "config": "+delta",
+  "bytes": 17288,
+  "tok_cl100k_base": 3809,
+  "tok_o200k_base": 3731
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "config": "+aliases",
+  "bytes": 16922,
+  "tok_cl100k_base": 3655,
+  "tok_o200k_base": 3577
+ },
+ {
+  "workload": "research",
+  "seed": 1,
+  "config": "+auth",
+  "bytes": 17518,
+  "tok_cl100k_base": 4063,
+  "tok_o200k_base": 3986
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "config": "schema_only",
+  "bytes": 13247,
+  "tok_cl100k_base": 2941,
+  "tok_o200k_base": 2947
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "config": "+delta",
+  "bytes": 12145,
+  "tok_cl100k_base": 2665,
+  "tok_o200k_base": 2626
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "config": "+aliases",
+  "bytes": 11904,
+  "tok_cl100k_base": 2558,
+  "tok_o200k_base": 2519
+ },
+ {
+  "workload": "research",
+  "seed": 2,
+  "config": "+auth",
+  "bytes": 12332,
+  "tok_cl100k_base": 2833,
+  "tok_o200k_base": 2796
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "config": "schema_only",
+  "bytes": 16154,
+  "tok_cl100k_base": 3559,
+  "tok_o200k_base": 3559
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "config": "+delta",
+  "bytes": 14848,
+  "tok_cl100k_base": 3229,
+  "tok_o200k_base": 3177
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "config": "+aliases",
+  "bytes": 14538,
+  "tok_cl100k_base": 3101,
+  "tok_o200k_base": 3050
+ },
+ {
+  "workload": "research",
+  "seed": 3,
+  "config": "+auth",
+  "bytes": 15043,
+  "tok_cl100k_base": 3435,
+  "tok_o200k_base": 3385
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "config": "schema_only",
+  "bytes": 27473,
+  "tok_cl100k_base": 6024,
+  "tok_o200k_base": 6015
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "config": "+delta",
+  "bytes": 25257,
+  "tok_cl100k_base": 5470,
+  "tok_o200k_base": 5373
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "config": "+aliases",
+  "bytes": 24741,
+  "tok_cl100k_base": 5252,
+  "tok_o200k_base": 5155
+ },
+ {
+  "workload": "research",
+  "seed": 4,
+  "config": "+auth",
+  "bytes": 25589,
+  "tok_cl100k_base": 5804,
+  "tok_o200k_base": 5708
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "config": "schema_only",
+  "bytes": 20264,
+  "tok_cl100k_base": 4458,
+  "tok_o200k_base": 4442
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "config": "+delta",
+  "bytes": 18666,
+  "tok_cl100k_base": 4065,
+  "tok_o200k_base": 3983
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "config": "+aliases",
+  "bytes": 18293,
+  "tok_cl100k_base": 3906,
+  "tok_o200k_base": 3825
+ },
+ {
+  "workload": "research",
+  "seed": 5,
+  "config": "+auth",
+  "bytes": 18917,
+  "tok_cl100k_base": 4314,
+  "tok_o200k_base": 4236
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "config": "schema_only",
+  "bytes": 24485,
+  "tok_cl100k_base": 5435,
+  "tok_o200k_base": 5432
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "config": "+delta",
+  "bytes": 22554,
+  "tok_cl100k_base": 4959,
+  "tok_o200k_base": 4872
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "config": "+aliases",
+  "bytes": 22087,
+  "tok_cl100k_base": 4769,
+  "tok_o200k_base": 4684
+ },
+ {
+  "workload": "research",
+  "seed": 6,
+  "config": "+auth",
+  "bytes": 22844,
+  "tok_cl100k_base": 5275,
+  "tok_o200k_base": 5195
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "config": "schema_only",
+  "bytes": 25640,
+  "tok_cl100k_base": 5731,
+  "tok_o200k_base": 5710
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "config": "+delta",
+  "bytes": 23526,
+  "tok_cl100k_base": 5196,
+  "tok_o200k_base": 5089
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "config": "+aliases",
+  "bytes": 23083,
+  "tok_cl100k_base": 4993,
+  "tok_o200k_base": 4886
+ },
+ {
+  "workload": "research",
+  "seed": 7,
+  "config": "+auth",
+  "bytes": 23868,
+  "tok_cl100k_base": 5523,
+  "tok_o200k_base": 5418
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "config": "schema_only",
+  "bytes": 16736,
+  "tok_cl100k_base": 3698,
+  "tok_o200k_base": 3692
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "config": "+delta",
+  "bytes": 15346,
+  "tok_cl100k_base": 3347,
+  "tok_o200k_base": 3287
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "config": "+aliases",
+  "bytes": 15024,
+  "tok_cl100k_base": 3214,
+  "tok_o200k_base": 3154
+ },
+ {
+  "workload": "research",
+  "seed": 8,
+  "config": "+auth",
+  "bytes": 15550,
+  "tok_cl100k_base": 3561,
+  "tok_o200k_base": 3503
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "config": "schema_only",
+  "bytes": 10419,
+  "tok_cl100k_base": 2246,
+  "tok_o200k_base": 2248
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "config": "+delta",
+  "bytes": 9700,
+  "tok_cl100k_base": 2064,
+  "tok_o200k_base": 2034
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "config": "+aliases",
+  "bytes": 9549,
+  "tok_cl100k_base": 1996,
+  "tok_o200k_base": 1966
+ },
+ {
+  "workload": "research",
+  "seed": 9,
+  "config": "+auth",
+  "bytes": 9851,
+  "tok_cl100k_base": 2193,
+  "tok_o200k_base": 2164
+ }
+]
