@@ -133,7 +133,10 @@ def main():
             if qi >= a.questions:
                 continue
             by[(num, wl, s, qi, fmt)] = r
-        model = recs[0]["model"] if recs else "?"
+        if not recs:
+            print("no answers yet in", os.path.basename(path), "- skipped")
+            continue
+        model = recs[0]["model"]
         RF = [f for f in FMTS if any(k[4] == f for k in by)]
         tag = os.path.basename(path)[len("reading_"):-len(".jsonl")]
         res_model = {}
@@ -190,8 +193,33 @@ def main():
                     b += (x and not j)
                     c += (j and not x)
                 fm[f]["vs_json_compact"] = dict(fmt_only=b, json_only=c, p=mcnemar_exact(b, c))
+                # paired difference in total (input + output) tokens per question
+                d = [(by[(num,) + q + (f,)]["input_tokens"] or 0) + (by[(num,) + q + (f,)]["output_tokens"] or 0)
+                     - (by[(num,) + q + ("json_compact",)]["input_tokens"] or 0)
+                     - (by[(num,) + q + ("json_compact",)]["output_tokens"] or 0) for q in full]
+                try:
+                    from scipy.stats import wilcoxon
+                    pw = float(wilcoxon(d).pvalue) if any(d) else 1.0
+                except Exception:  # noqa: BLE001
+                    pw = None
+                ds = sorted(d)
+                fm[f]["tokens_vs_json_compact"] = dict(mean_diff=sum(d) / len(d),
+                                                       median_diff=ds[len(ds) // 2],
+                                                       wilcoxon_p=pw)
+            # accuracy on fields that every encoding carries under its own name
+            # (our AACP-/ACCP-style encoders move `type` and `from` into
+            # positional slots, so those questions test naming, not reading)
+            for f in RF:
+                rs = [by[(num,) + q + (f,)] for q in full]
+                fr = [r for r in rs if r["field"] not in ("type", "from")]
+                kf2 = sum(r["correct"] for r in fr)
+                pf2, lo2, hi2 = wilson(kf2, len(fr))
+                fm[f]["named_fields"] = dict(n=len(fr), k=kf2, acc=pf2, lo=lo2, hi=hi2)
             res_model[cond] = dict(questions=len(full), formats=fm,
                                    strata_counts={st: fm["scap"]["strata"][st]["n"] for st in STRATA})
+        if not res_model:
+            print("no complete questions yet in", os.path.basename(path), "- skipped")
+            continue
         out["reading"][tag] = dict(model=model, file=os.path.basename(path),
                                    provider=recs[0].get("provider") if recs else None,
                                    n_records=len(recs),
@@ -203,7 +231,9 @@ def main():
     # ------------------------------------------------------------ LaTeX tables
     tags = sorted(out["reading"])
     acc_lines, st_lines = [], []
+    per_tag = {}
     for tag in tags:
+        start_acc, start_st = len(acc_lines), len(st_lines)
         R = out["reading"][tag]
         mname = tag.split("_", 1)[1]
         mtex = mname.replace("_", "\\_")
@@ -211,7 +241,7 @@ def main():
             if cond not in R:
                 continue
             fm = R[cond]["formats"]
-            acc_lines.append(f"\\multicolumn{{7}}{{l}}{{\\textit{{{mtex}, {cond} condition}} "
+            acc_lines.append(f"\\multicolumn{{7}}{{l}}{{\\textit{{{cond} condition}} "
                              f"({R[cond]['questions']} questions per format)}}\\\\")
             for f in [f for f in FMTS if f in fm]:
                 d = fm[f]
@@ -223,7 +253,7 @@ def main():
                                  f"{d['max_tokens_stops']} & {d['mean_input_tokens']:,.0f} & "
                                  f"{d['mean_output_tokens']:,.0f} & {ttc} & {pstr}\\\\")
             acc_lines.append("\\midrule")
-            st_lines.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{mtex}, {cond}}}}}\\\\")
+            st_lines.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{cond}}}}}\\\\")
             n_st = R[cond]["strata_counts"]
             for f in [f for f in FMTS if f in fm]:
                 cells = [NAMES[f]]
@@ -254,12 +284,31 @@ def main():
                 macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Lo}}{{{100 * d['lo']:.1f}}}")
                 macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Hi}}{{{100 * d['hi']:.1f}}}")
                 macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Lat}}{{{d['mean_latency_s']:.1f}}}")
+                nf = d.get("named_fields")
+                if nf:
+                    macros.append(f"\\newcommand{{\\{p}{macro_name(f)}NamedK}}{{{nf['k']}}}")
+                    macros.append(f"\\newcommand{{\\{p}{macro_name(f)}NamedN}}{{{nf['n']}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Tot}}{{{d['mean_input_tokens'] + d['mean_output_tokens']:,.0f}}}")
+                tv = d.get("tokens_vs_json_compact")
+                if tv:
+                    macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TotDiffPct}}"
+                                  f"{{{100 * tv['mean_diff'] / (fm['json_compact']['mean_input_tokens'] + fm['json_compact']['mean_output_tokens']):+.1f}}}")
+                    if tv["wilcoxon_p"] is not None:
+                        pv2 = tv["wilcoxon_p"]
+                        macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TotP}}"
+                                      f"{{{'$<$0.001' if pv2 < 0.001 else f'{pv2:.3f}'}}}")
                 for st in STRATA:
                     macros.append(f"\\newcommand{{\\{p}{macro_name(f, st)}}}{{{100 * d['strata'][st]['acc']:.0f}}}")
                 pv = d.get("vs_json_compact")
                 if pv:
                     macros.append(f"\\newcommand{{\\{p}{macro_name(f)}P}}{{{pv['p']:.3f}}}")
+        per_tag[tag] = (start_acc, len(acc_lines), start_st, len(st_lines))
     open(os.path.join(GEN, "tab_reading.tex"), "w").write("\n".join(acc_lines[:-1]) + "\n")
+    # one table body per results file as well (e.g. tab_reading_run2.tex)
+    for tag, (a0, a1, s0, s1) in per_tag.items():
+        suffix = macro_name(tag)   # e.g. OpenroutermetamuseemberOneOnefreerunTwo
+        open(os.path.join(GEN, f"tab_reading_{suffix}.tex"), "w").write("\n".join(acc_lines[a0:a1 - 1]) + "\n")
+        open(os.path.join(GEN, f"tab_strata_{suffix}.tex"), "w").write("\n".join(st_lines[s0:s1 - 1]) + "\n")
     open(os.path.join(GEN, "tab_strata.tex"), "w").write("\n".join(st_lines[:-1]) + "\n")
     open(os.path.join(GEN, "macros_api.tex"), "w").write("\n".join(macros) + "\n")
     for tag in tags:

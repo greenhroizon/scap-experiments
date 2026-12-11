@@ -216,6 +216,8 @@ def api_section(pdf, A):
 
     for tag, r in R.items():
         conds = [c for c in ("plain", "numbered") if c in r]
+        if not conds:
+            continue
         fig, axes = plt.subplots(len(conds), 1, figsize=(8.27, 3.6 * len(conds)), squeeze=False)
         for ax, cond in zip(axes[:, 0], conds):
             fm = r[cond]["formats"]

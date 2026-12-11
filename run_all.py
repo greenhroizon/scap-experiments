@@ -209,7 +209,7 @@ def llm(a, run):
                questions_per_seed=a.questions, seeds=a.seeds,
                requests_planned_per_model=per_model, rpm_total=a.rpm)
     say(f"plan: {len(models)} model(s) x {per_model} requests "
-        f"(3 workloads x {len(a.seeds)} seeds x {a.questions} questions x 7 formats x 2 conditions)")
+        f"(3 workloads x {len(a.seeds)} seeds x {a.questions} questions x {FORMATS} formats x 2 conditions)")
     daily = (info.get("free_model_daily_requests") or {}) if isinstance(info, dict) else {}
     if isinstance(daily, dict) and daily.get("remaining") is not None:
         say(f"free-model requests left today: {daily['remaining']} of {daily.get('limit')}")
@@ -419,7 +419,8 @@ def main():
     step(5)
     stamp = datetime.date.today().isoformat()
     pdf = os.path.join(RES, f"SCAP_results_{RUN_TAG + '_' if RUN_TAG else ''}{stamp}.pdf")
-    sh([PY, "make_report.py", "--out", pdf, "--run-info", run_info_name()], label="results PDF")
+    sh([PY, "make_report.py", "--out", pdf, "--run-info", run_info_name()], allow_fail=True,
+       label="results PDF")
     zpath = os.path.join(HERE, f"SCAP_results_{RUN_TAG + '_' if RUN_TAG else ''}{stamp}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for root, _, files in os.walk(RES):
