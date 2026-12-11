@@ -292,7 +292,7 @@ def main():
                 tv = d.get("tokens_vs_json_compact")
                 if tv:
                     macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TotDiffPct}}"
-                                  f"{{{100 * tv['mean_diff'] / (fm['json_compact']['mean_input_tokens'] + fm['json_compact']['mean_output_tokens']):+.1f}}}")
+                                  f"{{{(100 * tv['mean_diff'] / (fm['json_compact']['mean_input_tokens'] + fm['json_compact']['mean_output_tokens'])):+.1f}}}".replace("{-", "{$-$"))
                     if tv["wilcoxon_p"] is not None:
                         pv2 = tv["wilcoxon_p"]
                         macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TotP}}"
