@@ -111,6 +111,7 @@ back, and opens an issue (GitHub e-mails you) when everything is finished.
 3. Settings > Secrets and variables > Actions > New repository secret:
    name `OPENROUTER_API_KEY`, value your key.
 4. Actions tab > enable workflows > scap-experiments > Run workflow (first start; after that it runs hourly).
+   Always start it with "Run workflow", not "Re-run jobs" on an old run: a re-run uses that run's old code.
 5. When the "SCAP experiments finished" issue appears, download `results/SCAP_results_*.pdf`
    and `SCAP_results_*.zip` from the repository.
 

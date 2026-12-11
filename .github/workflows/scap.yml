@@ -26,7 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
+      # Always run the newest code on main, even for a re-run of an old job.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Already finished?
         id: done
@@ -57,13 +60,24 @@ jobs:
       - name: Save results to the repository
         if: always() && steps.done.outputs.yes != '1'
         run: |
+          # Commit only results/ and never merge generated files: copy this run's
+          # results onto the newest main and push; retry if main moved meanwhile.
           git config user.name "scap-bot"
           git config user.email "scap-bot@users.noreply.github.com"
-          git add -A results paper/generated paper/figures
-          git add SCAP_results_*.zip 2>/dev/null || true
-          if git diff --cached --quiet; then echo "no new results"; exit 0; fi
-          git commit -q -m "SCAP results $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull -q --rebase && git push -q
+          tmp="$(mktemp -d)"
+          cp -a results/. "$tmp/"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git checkout -q -f -B main origin/main
+            git clean -fdq results
+            cp -a "$tmp/." results/
+            git add -A results
+            if git diff --cached --quiet; then echo "no new results"; exit 0; fi
+            git commit -q -m "SCAP results ${RUN_TAG} $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push -q origin main; then echo "results saved"; exit 0; fi
+            echo "push rejected (main moved); retrying in 10 s"; sleep 10
+          done
+          echo "::error::could not push results after 5 tries"; exit 1
 
       - name: Tell the owner when everything is finished
         if: steps.done.outputs.yes != '1' && hashFiles('results/ALL_DONE_run2.txt') != ''
@@ -71,4 +85,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create --title "SCAP experiments finished ($RUN_TAG)" \
-            --body "All requests are done. Download the results PDF and zip from the repository: results/ and the SCAP_results_*.zip file in the top folder."
+            --body "All requests are done. The results PDF is results/SCAP_results_${RUN_TAG}_<date>.pdf in the repository."
