@@ -1,0 +1,2 @@
+The transcript below uses a compact frame format. One record per line: @sender>type:put{key:value|key:value|...}
+~ means null; [..] is a list; {..} inside a value is an object. Records are numbered from 1 in line order.

@@ -1,0 +1,9 @@
+The transcript below uses SCAP, a compact record format. One record per line.
+- First line is a header (%S1 ...); ignore it.
+- "@N:f1,f2,...|v1|v2|..." defines schema N with field names f1,f2,... and gives the first record of that schema.
+- "N|v1|v2|..." is a later record of schema N; values are in the schema's field order.
+- An empty value (nothing between two |, or fields missing at the end of the line) means the field has the same value as in the previous record of the same schema.
+- T=true, F=false, N=null; numbers are written as-is; quoted text is a JSON string; [..] is a list; {k:v,..} is an object; \| is a literal |.
+- "~K" (if present) means the K-th distinct text value of 4+ characters sent earlier in the transcript, counting from 0 in order of first appearance.
+- A trailing "#xxxxxx" (if present) is an integrity tag; ignore it.
+Records are numbered from 1 in line order, not counting the header.

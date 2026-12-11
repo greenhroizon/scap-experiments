@@ -1,0 +1,7 @@
+tiktoken>=0.8
+numpy
+scipy
+matplotlib
+pytest
+hypothesis
+rich

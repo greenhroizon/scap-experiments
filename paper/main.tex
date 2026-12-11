@@ -1,0 +1,784 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+% Every number in the text below comes from generated/macros.tex, written by
+% make_tables.py from results/*.json. Do not edit numbers by hand.
+\input{generated/macros.tex}
+
+% Placeholders for data the authors have not produced yet.
+\newcommand{\RESULT}[1]{\textcolor{red}{\textbf{[RESULT: #1]}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\pending}{\textsuperscript{\textcolor{red}{\textbf{P}}}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,breaklines=true,
+  frame=single,framesep=2pt,xleftmargin=3pt,xrightmargin=3pt,keepspaces=true,
+  literate={~}{{\textasciitilde}}1}
+
+\begin{document}
+
+\title{SCAP: A Schema-Cached Agent Protocol for Token-Efficient,\\Tamper-Evident Agent-to-Agent Communication}
+
+\author{\IEEEauthorblockN{Nishant Tyagi}
+\IEEEauthorblockA{\TODO{AFFILIATION AND E-MAIL}}}
+
+\maketitle
+
+\begin{abstract}
+Agents built on large language models (LLMs) increasingly exchange long
+sequences of structured messages, and every byte of those messages that enters a
+model's context is paid for in tokens. We present SCAP, a line-oriented text
+encoding for a long-lived channel of records that sits above transports such as
+MCP, A2A and HTTP. SCAP combines four mechanisms: schema caching (field names are
+sent once per record shape), delta coding against the previous record of the same
+shape, optional implicit aliases for repeated strings, and an optional 24-bit
+truncated HMAC tag bound to a message counter. We give a grammar, a losslessness
+argument, and an open reference implementation. On three synthetic multi-agent
+workflows that we authored, SCAP used \RedResearch--\RedPayroll\% fewer o200k\_base
+tokens than compact JSON (spec excluded), and the cost of its \SpecTok-token
+specification was recovered after \BEPayroll--\BEResearch\ records. The auth tag
+detected every substitution, replay, reordering, deletion and forged append in
+our trials but not tail truncation, and it added \AuthOverResearch--\AuthOverPayroll\%
+tokens. Two questions remain open: whether LLMs read SCAP as accurately as JSON,
+and whether the savings hold on real agent logs; we describe the experiments for
+both and mark their results as pending.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, agent communication protocols, token efficiency, data serialization, message authentication
+\end{IEEEkeywords}
+
+\noindent\fbox{\parbox{0.96\columnwidth}{\footnotesize\textbf{Draft status.}
+Items marked \textcolor{red}{\textbf{[RESULT: \dots]}} or with
+\pending\ depend on experiments that have not been run (Anthropic token counts,
+LLM reading accuracy, real agent logs). All other numbers were produced by the
+code in Section~\ref{sec:repro}. Remove this box before submission.}}
+
+\section{Introduction}
+
+Multi-agent LLM systems pass a growing share of their work through messages
+between agents: task assignments, tool results, status updates and summaries.
+Interoperability protocols such as the Model Context Protocol
+(MCP)~\cite{mcp2026spec}, Agent2Agent (A2A)~\cite{a2a2025} and the Agent Network
+Protocol (ANP)~\cite{chang2025anp} standardize how such messages are routed,
+discovered and authenticated, and they typically carry payloads as JSON. When a
+transcript of these payloads is placed in a model's context, for example by an
+orchestrator that reviews the history of a workflow, each repeated field name,
+quote and brace costs tokens, and therefore money, latency and context space.
+
+Several recent proposals attack this cost by replacing JSON or English with
+compact agent-specific notations~\cite{benzing2026accp,mackay2026aacp,abbas2026agentdsl},
+or by letting models choose or evolve their own formats~\cite{chen2024autoform,mou2025ecolang}.
+The reported savings are large, but they are measured against different
+baselines, often with undisclosed tokenizers, and they rarely include the cost of
+teaching the format to the reader. Integrity is usually delegated to the
+transport.
+
+This paper studies a deliberately simple design point: a lossless, line-oriented
+encoding for a \emph{long-lived, ordered} channel between two agents, in which
+redundancy across messages, rather than within one message, is removed.
+The contributions are:
+\begin{enumerate}
+\item \textbf{SCAP}, a wire format with four mechanisms (schema caching, delta
+coding, implicit aliases, and a counter-bound truncated HMAC tag), specified by
+an ABNF-style grammar and worked examples (Section~\ref{sec:design}).
+\item A \textbf{losslessness argument} for the supported value types and an
+empirical check over \LossWlRecords\ workflow records and \LossRndRecords\
+randomly generated adversarial records, all of which round-tripped exactly.
+\item An \textbf{honest threat analysis} of the 24-bit tag: what it detects, what
+it does not (truncation, cross-session replay under key reuse, confidentiality,
+content-level prompt injection), and its token cost (Section~\ref{sec:threat}).
+\item A \textbf{measurement methodology} that includes the specification's own
+token cost and reports break-even points, applied to seven formats, two
+OpenAI-style tokenizers and three workflows, with 95\% confidence intervals over
+ten seeds (Sections~\ref{sec:method}--\ref{sec:results}).
+\item An \textbf{open, reproducible artifact}: encoder, decoder, tests,
+baselines, workload generators, analysis scripts, a generated language
+specification with test vectors, and a live terminal dashboard for
+demonstrations (Section~\ref{sec:repro}).
+\end{enumerate}
+We do not claim that SCAP is better than ACCP or AACP: our comparisons with them
+use our own ``style-of'' re-implementations, which omit features of both drafts
+(Section~\ref{sec:baselines}). Whether LLMs read SCAP as reliably as JSON is
+an open empirical question that this draft does not yet answer.
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\textbf{Agent communication languages.} Classic agent communication languages
+separate a message's communicative act from its content. KQML defined
+performatives such as \texttt{ask-one} and \texttt{tell} wrapped around content
+in an arbitrary language~\cite{finin1994kqml}; FIPA-ACL standardized a message
+structure with parameters such as sender, receiver, content and
+ontology~\cite{fipa2002acl}. Both target interoperability and semantics rather
+than compactness, and both leave the content encoding open.
+
+\textbf{LLM-agent interoperability protocols.} MCP (current specification
+2026-07-28)~\cite{mcp2026spec} connects models to tools and data sources; A2A,
+now a Linux Foundation project, connects agents to agents~\cite{a2a2025}; ANP
+proposes a three-layer design covering identity and encrypted communication,
+meta-protocol negotiation and application protocols~\cite{chang2025anp}. A
+survey compares these and related protocols~\cite{ehtesham2025survey}. SCAP is
+not an alternative to them: it is a payload encoding that could be carried inside
+any of their messages, and it relies on them for routing, discovery and
+authentication of the endpoints.
+
+\textbf{Compact agent notations.} The Agent Context Compression Protocol (ACCP,
+IETF Internet-Draft draft-benzing-accp-00, April 2026)~\cite{benzing2026accp}
+encodes each message as a single-line frame of the form
+\texttt{@agent>intent:operation\{key:value|\dots\}} with optional metadata, and
+adds context tiers, references and registry defaults. Its abstract claims a
+60--90\% token reduction against natural language or JSON; the benchmark table in
+its appendix reports 67--79\% over five scenarios without naming the tokenizer
+or methodology. The draft describes its encoding as semantically faithful and
+some steps (e.g., capped checkpoint summaries) are lossy by design.
+The Agent Action Compression Protocol (AACP, draft-mackay-aacp-00, May
+2026)~\cite{mackay2026aacp} uses pipe-delimited packets with positional
+\texttt{TASK} and \texttt{DOM} fields followed by \texttt{key:value} pairs. Its
+authors report 22.9\% fewer coordination tokens on Claude Sonnet~4.5 and 23.7\%
+on GPT-4o for a four-hop payroll workflow, measured from API usage metadata
+against English instructions; the draft has since been revised to
+version~1.4~\cite{mackay2026aacp03}. AACP leaves replay protection to the
+transport. AgentDSL~\cite{abbas2026agentdsl}, a pre-alpha Python package,
+sends records as pipe-delimited rows under a schema header and reports a
+23.8\% token gain over JSON with the cl100k encoding in its own benchmarks;
+among the systems we found, its schema header is the closest to SCAP's schema
+caching, although it is not described as a stateful channel encoding. We treat
+all of these figures as the authors' claims; we did not reproduce them.
+
+\textbf{Model-chosen and evolved formats.} AutoForm~\cite{chen2024autoform}
+lets an LLM pick a non-natural-language format before reasoning or
+communicating and reports up to a 72.7\% reduction in tokens for multi-agent
+communication. EcoLANG~\cite{mou2025ecolang} induces a compact language for
+social-simulation agents and reports a token reduction of over 20\%. (The AACP
+draft cites EcoLANG under a different title.) These approaches change what the
+agents say; SCAP changes only how a fixed set of records is written down.
+
+\textbf{Prompt compression and security.} Prompt compression such as
+LLMLingua~\cite{jiang2023llmlingua} drops tokens from natural-language prompts
+and is lossy by design. Work on indirect prompt
+injection~\cite{greshake2023indirect} shows that data entering an LLM's context
+can steer it; we discuss what a compact, authenticated format does and does not
+change about that risk in Section~\ref{sec:threat}.
+\TODO{CITATION NEEDED: a peer-reviewed study of token cost in multi-agent LLM systems, if one can be verified.}
+
+Table~\ref{tab:related} summarizes the comparison. ``Evidence quality'' is our
+judgement of what each source makes checkable.
+
+\begin{table*}[t]
+\centering
+\caption{Related approaches. Savings are the sources' own claims, against
+their own baselines, and are not comparable with each other or with our
+measurements.}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.1cm}p{2.0cm}p{3.6cm}p{2.6cm}p{2.6cm}p{1.3cm}p{2.3cm}@{}}
+\toprule
+Name & Layer & Mechanism & Claimed savings & Security features & Loss-free? & Evidence quality\\
+\midrule
+ACCP~\cite{benzing2026accp} & Payload, between harness and LLM API & Single-line frames, \texttt{key:value} payloads, context tiers and references & 60--90\% vs.\ NL/JSON (appendix: 67--79\%) & Strict parsing, duplicate-\texttt{mid} rejection, sequence-gap detection; auth deferred to transport & Not claimed; some features lossy & One small table; tokenizer and method not stated\\
+AACP~\cite{mackay2026aacp} & Payload, above MCP/A2A & Positional TASK/DOM + \texttt{key:value} fields; rule-based or LLM-assisted encoding & 22.9\% (Claude Sonnet 4.5), 23.7\% (GPT-4o), 4-hop payroll & Input validation guidance; replay left to transport & Not stated & One workflow; per-hop counts from API usage\\
+AgentDSL~\cite{abbas2026agentdsl} & Payload (library) & Schema header + pipe rows, \texttt{@} references & 23.8\% tokens vs.\ JSON (cl100k) & None described & Not stated & Author benchmark, 8 scenarios; pre-alpha\\
+AutoForm~\cite{chen2024autoform} & Model behaviour & LLM chooses a format per task & Up to 72.7\% (multi-agent comm.) & None & No (free-form) & Peer-reviewed (Findings of EMNLP 2024)\\
+EcoLANG~\cite{mou2025ecolang} & Model behaviour & Evolved vocabulary and rules & $>$20\% & None & No & Peer-reviewed (Findings of EMNLP 2025); social simulation\\
+MCP / A2A / ANP~\cite{mcp2026spec,a2a2025,chang2025anp} & Transport and session & JSON-RPC style messages, discovery & Not a goal & Transport-level auth (ANP: identity and encryption layer) & Yes (JSON) & Specifications\\
+KQML / FIPA-ACL~\cite{finin1994kqml,fipa2002acl} & Agent communication language & Performatives around content & Not a goal & Not specified & Content-dependent & Specifications\\
+\textbf{SCAP} (this work) & Payload, above transports & Schema cache, delta coding, implicit aliases, 24-bit counter-bound HMAC tag & Measured here: \RedResearch--\RedPayroll\% vs.\ compact JSON (o200k, synthetic) & Detects substitution, replay, reorder, deletion within a session; not truncation; 24-bit only & Yes, for the listed types & Open code; synthetic workloads; LLM reading accuracy pending\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{SCAP Design}
+\label{sec:design}
+
+\subsection{Scope and assumptions}
+A SCAP \emph{channel} is one direction of an ordered, reliable stream of lines
+between a sender and a receiver, such as the payloads of successive messages on
+one MCP or A2A session. A \emph{record} is a dictionary with string keys whose
+values are \texttt{str}, \texttt{int}, \texttt{float}, \texttt{bool},
+\texttt{None}, lists, or dictionaries with string keys, nested arbitrarily. Its
+\emph{shape} is the ordered tuple of its keys. Both ends keep state for the whole
+channel; a decoder that misses a line cannot continue (Section~\ref{sec:limits}).
+Other types (tuples, bytes, sets, non-string keys) are rejected with an error
+rather than converted.
+
+\subsection{Wire format}
+A stream is a header line followed by one line per record; lines are separated
+by LF. Fig.~\ref{fig:abnf} gives the grammar.
+
+\begin{figure*}[t]
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+stream  = header *(LF line)
+header  = "%S1" [SP flags] [tag]   ; flags: subset of d,a,t
+line    = (defline / refline) [tag]
+tag     = "#" 6HEXDIG              ; present iff flag t
+defline = "@" sid ":" [names] *("|" value)
+refline = sid *("|" [field])        ; empty = unchanged
+sid     = 1*DIGIT
+names   = name *("," name)
+field   = value / alias
+alias   = "~" 1*DIGIT               ; top-level only
+value   = "T" / "F" / "N" / int / float / special
+        / quoted / bare / list / dict
+int     = ["-"] 1*DIGIT
+float   = ["-"] 1*DIGIT ["." 1*DIGIT] ["e" ["+"/"-"] 1*DIGIT]
+          ; always contains "." or "e"
+special = "!inf" / "!-inf" / "!nan"
+quoted  = <JSON string>
+bare    = <text not starting with " [ { ~ ! - + . or a digit,
+           not equal to T, F or N; "\" escapes \ | LF CR,
+           and inside list/dict also , ] } :>
+list    = "[" [value *("," value)] "]"
+dict    = "{" [name ":" value *("," name ":" value)] "}"
+name    = quoted / bare
+\end{lstlisting}
+\caption{SCAP grammar (ABNF-style, informal where marked by angle brackets).}
+\label{fig:abnf}
+\end{figure*}
+
+\textbf{Header.} \texttt{\%S1} names version~1; flags \texttt{d}, \texttt{a} and
+\texttt{t} switch on delta coding, aliases and the auth tag. The decoder reads
+its configuration from the header; only the key is shared out of band.
+
+\textbf{Schema caching.} The first record of each new shape is sent as a
+\emph{definition line} \texttt{@}$s$\texttt{:}$k_1,\dots,k_n$\texttt{|}$v_1$\texttt{|}$\dots$\texttt{|}$v_n$,
+where $s$ is the next unused schema number, counting from 0. Later records of the
+same shape are \emph{reference lines} $s$\texttt{|}$v_1$\texttt{|}$\dots$. The
+decoder rejects a definition whose number is not the next one, so both ends
+always agree on numbering.
+
+\textbf{Value encoding.} Each value has one \emph{canonical} encoding
+$E(v)$: \texttt{T}, \texttt{F}, \texttt{N}; integers in decimal; floats via
+the shortest round-trip representation (Python \texttt{repr}), which always
+contains ``\texttt{.}'' or ``\texttt{e}''; \texttt{!inf}, \texttt{!-inf},
+\texttt{!nan}. A string is written bare unless it is empty, equals \texttt{T},
+\texttt{F} or \texttt{N}, or starts with one of \texttt{" [ \{ \textasciitilde\ ! - + .}
+or a digit; then it is written as a JSON string. Bare strings escape the
+characters that would end them.
+
+\subsection{Delta rules}
+With flag \texttt{d}, a field of a reference line is left empty when its
+canonical encoding equals that of the same field in the previous record
+\emph{of the same schema}; trailing empty fields are removed. Records of other
+schemas in between do not matter. Comparison uses canonical encodings, so
+\texttt{1}, \texttt{1.0} and \texttt{True} are distinct. A real empty string
+is never empty on the wire, because it is written \texttt{""}.
+
+\subsection{Implicit alias numbering}
+With flag \texttt{a}, both ends keep an \emph{alias table}. Every top-level
+string value of at least 4 characters that is sent \emph{literally} (not as an
+alias and not elided by delta) and is not yet in the table is appended to it, in
+the order the values appear on the wire, including earlier fields of the same
+line. The sender may then write a later occurrence as \texttt{\textasciitilde}$N$, the
+table index, if that is shorter than the literal. Because the table is a
+function of the lines alone, no alias definition is transmitted. The table stops
+growing at 4,096 entries. Nested strings and field names are never aliased.
+
+An LLM that reads a transcript must resolve \texttt{\textasciitilde}$N$ by counting
+distinct earlier strings, a task that may be hard for models. We therefore
+report aliases as an optional mechanism and treat their effect on reading
+accuracy as an open question (Section~\ref{sec:reading}).
+
+\subsection{Auth tag}
+With flag \texttt{t}, every line, including the header, ends with \texttt{\#}
+and the first 24 bits (6 hex characters) of
+\[
+\mathrm{HMAC\text{-}SHA256}\big(K,\ \texttt{"SCAP1"} \,\|\, \mathrm{u64}(c) \,\|\, \mathrm{body}\big)
+\]
+where $c$ is the 0-based index of the line on the channel~\cite{rfc2104}. The
+receiver verifies with its own expected counter before parsing, so a modified,
+replayed, reordered, dropped or inserted line fails. A rejected line leaves the
+decoder state unchanged.
+
+\subsection{Worked example}
+Four payroll records, with delta coding:
+\begin{lstlisting}
+{"op":"pay","emp":"E-1001","amount":4200,"currency":"EUR","ok":true}
+{"op":"pay","emp":"E-1002","amount":4200,"currency":"EUR","ok":true}
+{"op":"pay","emp":"E-1003","amount":3900.5,"currency":"EUR","ok":false}
+{"status":"done","count":3}
+\end{lstlisting}
+are sent as
+\begin{lstlisting}
+%S1 d
+@0:op,emp,amount,currency,ok|pay|E-1001|4200|EUR|T
+0||E-1002
+0||E-1003|3900.5||F
+@1:status,count|done|3
+\end{lstlisting}
+With aliases, the records
+\begin{lstlisting}
+{"who":"incident-commander","note":"paged"}
+{"who":"database-oncall","note":"paged"}
+{"who":"incident-commander","note":"acked"}
+\end{lstlisting}
+end with the line \texttt{0|\textasciitilde0|acked}: \texttt{incident-commander} was the first
+eligible literal (index 0), \texttt{paged} the second, \texttt{database-oncall}
+the third. Both examples are unit tests in the artifact.
+
+\subsection{Losslessness}
+\begin{lemma}[Values]\label{lem:val}
+For every supported value $v$, the parser $P$ returns $P(E(v)) = v$ with the
+same type, and $E$ is injective.
+\end{lemma}
+\begin{proof}[Proof sketch]
+The first character and token class determine the type without ambiguity:
+\texttt{"} begins a JSON string, \texttt{[} a list, \texttt{\{} a dictionary,
+\texttt{!} a special float; an unescaped bare token equal to \texttt{T},
+\texttt{F} or \texttt{N} is a constant, one matching \texttt{-?[0-9]+} is an
+integer, and one starting with a digit or \texttt{-} that contains \texttt{.}
+or \texttt{e} is a float. Strings that could collide with any of these are
+always quoted, and escaping covers every terminator of the context, so a bare
+string ends exactly where it was written. Python's float \texttt{repr} and
+integer formatting round-trip exactly; JSON strings round-trip exactly. Lists
+and dictionaries follow by structural induction, with key order preserved.
+Injectivity follows because $P \circ E$ is the identity.
+\end{proof}
+\begin{theorem}[Channel]
+If every line is delivered in order, the decoder outputs exactly the records
+given to the encoder.
+\end{theorem}
+\begin{proof}[Proof sketch]
+By induction on lines. Both ends' state (schema list, last canonical vector per
+schema, alias table, counter) is updated by the same deterministic function of
+the line, so it is equal after each line. A literal field decodes by
+Lemma~\ref{lem:val}. An empty field is emitted only if its canonical encoding
+equals the stored one, and by injectivity that encoding decodes to the same
+value. An alias $\sim N$ names the same table entry on both sides.
+\end{proof}
+Two caveats: a NaN is restored as a NaN but its payload bits are not preserved,
+and strings must be valid Unicode (lone surrogates are not supported). Arbitrary
+precision integers are preserved by SCAP, but a consumer that converts to JSON
+numbers may not preserve them.
+
+\section{Threat Model and Security Analysis}
+\label{sec:threat}
+
+\textbf{Adversary.} We assume an active adversary on the channel who can read,
+drop, insert, replay, reorder and modify lines, but does not know the key $K$.
+Endpoints and their key storage are trusted. SCAP provides no confidentiality;
+use an encrypted transport if payloads are sensitive.
+
+\textbf{What the tag detects.} Within one session and one key: any change to a
+line's bytes; replay of an earlier line (wrong counter); reordering; deletion of
+a line that is followed by another line; and insertion of a line by someone
+without the key. Table~\ref{tab:tamper} gives the measured detection rates.
+
+\textbf{What a 24-bit tag does not give.} A random guess verifies with
+probability $2^{-24}\approx 6\times10^{-8}$. That is ample to detect corruption
+and casual tampering, but it is not a defence against a determined attacker:
+if a receiver keeps accepting attempts, an online attacker succeeds after about
+$2^{23}\approx 8.4$ million tries on average. NIST guidance treats truncated MAC
+length as a security parameter that must match the number of allowed
+verification failures~\cite{nist800107r1}. Applications should therefore
+close the channel and alert on the first failure; then an attacker gets one
+guess per session. Where stronger guarantees are needed, a longer tag (or an
+authenticated transport such as TLS with mutual authentication) should be used,
+at a higher token cost.
+
+\textbf{Not detected or not covered.}
+(i)~\emph{Truncation}: dropping the final line(s) of a stream is not detected,
+because nothing follows to fail verification (0\% in Table~\ref{tab:tamper}); an
+explicit, tagged end-of-stream record would be needed.
+(ii)~\emph{Cross-session replay}: the counter restarts at 0 in each session, so
+the reference implementation is safe only if each session uses a fresh key
+(e.g., derived from a master key and a session nonce); it does not bind a
+session identifier itself.
+(iii)~\emph{Reflection}: the two directions of a conversation must use different
+keys, or a line could be reflected back to its sender at the same counter.
+(iv)~\emph{Content}: a valid tag says the line came from a key holder; it says
+nothing about whether the content is safe. A compromised or manipulated sender
+can still deliver indirect prompt injection~\cite{greshake2023indirect}.
+(v)~\emph{Key management, timing of verification, and side channels} are out of
+scope; the implementation uses a constant-time comparison.
+
+\textbf{Injection through compact formats.} Compact formats remove redundancy,
+which makes them easier to corrupt silently and potentially easier to spoof.
+SCAP's escaping ensures that a string value cannot terminate its field, start a
+new line, or masquerade as an alias, schema definition or tag: payloads such as
+a newline followed by \texttt{@0:evil|1}, a literal \texttt{\textasciitilde0}, or
+\texttt{\#abcdef} round-trip as single string values in all eight option
+combinations (unit tests). This protects the \emph{decoder}. It does not
+protect an LLM \emph{reader}: a model that reads the transcript directly may
+still be confused by quoted text that looks like SCAP syntax, and the
+specification text given to the model is itself an instruction channel. We
+have not measured this \RESULT{LLM susceptibility to SCAP-shaped text inside values}.
+
+Without the tag, SCAP is no better than compact JSON at detecting tampering:
+a one-character change was caught about a third of the time by either parser,
+and most structural attacks were accepted (Table~\ref{tab:tamper}).
+
+\section{Experimental Methodology}
+\label{sec:method}
+
+\subsection{Workloads}
+We authored three synthetic multi-agent workflows, each generated
+deterministically from a seed:
+\emph{payroll} (an orchestrator requests employees and budgets, a payroll agent
+emits one pay line per employee, a report agent summarizes; \NRecPayroll\
+records on average),
+\emph{incident} (monitor alerts, enrichment, assignment and status updates with
+free-text notes; \NRecIncident\ records), and
+\emph{research} (queries, paper metadata with titles and abstracts, summaries
+and reviews; \NRecResearch\ records). The research workflow is dominated by
+unique free text and is our least favourable case. Because we wrote these
+generators, they contain repeated structure by construction and may favour
+SCAP; Section~\ref{sec:threats} discusses this bias. Real agent logs
+\RESULT{description, provenance, size and licence of real agent logs, if supplied}
+will be added as a fourth workload\pending.
+
+\subsection{Baselines}
+\label{sec:baselines}
+(1)~\emph{Pretty JSON} (2-space indent) and (2)~\emph{compact JSON} (one object
+per line, no spaces). (3)~A \emph{natural-language template}
+(``Message $i$: the \textit{field} is \textit{value}; \dots''); it is not
+decodable and is reported for scale only. (4)~\emph{AACP-style}: our
+re-implementation in the style of draft-mackay-aacp-00, with the record type
+upper-cased as \texttt{TASK}, a fixed domain as \texttt{DOM}, the sender as
+\texttt{return:}, the required \texttt{aacp:1.1}, and remaining fields as
+\texttt{key:value}. (5)~\emph{ACCP-style}: our re-implementation in the style
+of draft-benzing-accp-00, \texttt{@sender>type:put\{key:value|\dots\}}, without
+the optional metadata block, references, tiers or registry defaults.
+These two are \emph{not} the official implementations. The drafts define no
+escaping for delimiters inside values, so we added backslash escaping; they are
+encode-only; and the features we omit may give the real protocols larger savings
+than our versions. Comparisons with them describe our re-implementations only.
+(6)~\emph{SCAP} with delta coding, and (7)~\emph{SCAP + aliases}.
+
+\subsection{Tokenizers}
+We count tokens with tiktoken~\cite{tiktoken} 0.14.0 using the
+\texttt{cl100k\_base} and \texttt{o200k\_base} encodings. Our build environment
+could not reach the official download host, so we rebuilt the vocabulary files
+from the \texttt{tiktoken} npm package and let tiktoken verify them against the
+SHA-256 digests it pins; they are byte-identical to the official files. Counts
+with the Anthropic token-counting endpoint~\cite{anthropic_counttokens}
+are pending\pending: \RESULT{Anthropic count\_tokens results per workload and
+format, with model ID}.
+
+\subsection{Metrics}
+(a)~\emph{Tokens per workflow}: tokens of the whole transcript (lines joined
+by LF), reported without and with the format's reader-facing specification
+(SCAP: \SpecTok\ o200k tokens; compact JSON: 20; AACP-style: 76; ACCP-style:
+60). (b)~\emph{Bytes} (UTF-8). (c)~\emph{Round-trip losslessness}: the share
+of records that decode to a value with identical types, key order, $-0.0$ sign
+and NaN-ness, for all eight SCAP option combinations, on workload records and on
+10,000 random streams that mix adversarial strings (\texttt{T}, \texttt{\textasciitilde0},
+\texttt{a|b}, newlines, NUL, non-BMP text), big integers, $\pm\infty$, NaN
+and nested containers. (d)~\emph{LLM reading accuracy} (Section~\ref{sec:reading}).
+(e)~\emph{Break-even}: the smallest $n$ such that for every prefix of $m\ge n$
+records, SCAP's cumulative cost including its specification is at most the
+baseline's cost including its own. (f)~\emph{Tamper detection}: share of
+mutated streams the decoder rejects, over \TamperTrials\ trials per mutation
+type (2,000 per workload). (g)~\emph{Forgery}: \ForgeTrials\ random tag guesses
+against one fixed line. (h)~Encode and decode time per record.
+
+\subsection{LLM reading accuracy}
+\label{sec:reading}
+For each workload and seed we sample (record, field) questions uniformly and
+ask the \emph{same} questions for every format. The prompt holds the format's
+specification, the encoded transcript and the question ``In record $k$, what
+is the value of the field $f$?''; the model answers with the value as compact
+JSON, and we score exact match after JSON parsing (type-sensitive). Each SCAP
+question is labelled by how SCAP+aliases carries the answer (literal,
+delta-elided, alias) so that accuracy can be reported per stratum, which
+directly tests whether delta coding and aliases hurt reading. We report
+accuracy together with total input tokens per correct answer, so the
+specification's cost is included. Models and versions:
+\RESULT{model IDs and versions, effort settings, dates of runs}\pending.
+Planned scale: 3~workloads $\times$ 3~seeds $\times$ 50 questions $\times$ 7
+formats per model.
+
+\subsection{Statistics}
+Each workload is generated with seeds 0--9. We report the mean and a 95\%
+Student-$t$ confidence interval over seeds. Reductions relative to compact JSON
+are computed per seed (paired) before averaging. Encoding is deterministic, so
+variance comes from the workloads only. Reading accuracy will be reported with
+Wilson intervals per format and stratum, and differences between formats with a
+paired test over shared questions\pending.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Token and byte cost}
+
+\begin{table}[t]
+\centering
+\caption{Tokens per workflow (o200k\_base, mean $\pm$ 95\% CI half-width over
+10 seeds, spec excluded), paired change relative to compact JSON for both
+tokenizers (positive = fewer tokens), and spec size. $^\dagger$Our
+re-implementations, not the official protocols.}
+\label{tab:tokens}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Format & o200k tokens & $\Delta$ o200k \% & $\Delta$ cl100k \% & Spec\\
+\midrule
+\csname @@input\endcsname generated/tab_tokens.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/tokens_by_format.pdf}
+\caption{Token reduction relative to compact JSON (o200k\_base, spec
+excluded; error bars: 95\% CI over 10 seeds).}
+\label{fig:tokens}
+\end{figure}
+
+Table~\ref{tab:tokens} and Fig.~\ref{fig:tokens} show the results. With delta
+coding, SCAP used \RedPayroll\%, \RedIncident\% and \RedResearch\% fewer
+o200k\_base tokens than compact JSON on payroll, incident and research;
+adding aliases raised this to \RedAliasPayroll\%, \RedAliasIncident\% and
+\RedAliasResearch\%. The two tokenizers agree within about two percentage
+points. The gain is smallest on research, where most bytes are unique free
+text that no mechanism removes. In bytes, SCAP reduced payroll from
+\BytesJsonPayroll\ to \BytesScapPayroll\ (\BytesRedPayroll\%), incident by
+\BytesRedIncident\% and research by \BytesRedResearch\%; on payroll and incident the byte savings exceed the token savings, because
+field names and punctuation are cheap in tokens relative to their length. Pretty JSON and the natural-language template cost more than compact
+JSON. Our ACCP-style encoder saved
+\RedACCPIncident--\RedACCPResearch\% over compact JSON, and our AACP-style
+encoder cost more than compact JSON (changes of \RedAACPIncident\% to \RedAACPResearch\%),
+mainly because of its required per-message \texttt{return:} and \texttt{aacp:}
+fields. These figures are far below the drafts' own claims; the gap is
+consistent with our omission of their additional features and with their
+different baselines (English or pretty JSON), and it should not be read as an
+evaluation of the protocols themselves.
+
+\RESULT{Anthropic count\_tokens results for Table~\ref{tab:tokens}}\pending
+
+\subsection{Ablation}
+
+\begin{table}[t]
+\centering
+\caption{Ablation: o200k\_base tokens per workflow (mean over 10 seeds) and
+change relative to compact JSON.}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Payroll & Incident & Research\\
+\midrule
+\csname @@input\endcsname generated/tab_ablation.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/ablation.pdf}
+\caption{Ablation (o200k\_base, 95\% CI over seeds). CIs are wide because
+workflow length varies by seed.}
+\label{fig:ablation}
+\end{figure}
+
+Schema caching alone already beats compact JSON on all three workloads
+(Table~\ref{tab:ablation}). Delta coding removed a further
+\DeltaGainPayroll\%, \DeltaGainIncident\% and \DeltaGainResearch\% of the
+remaining tokens. Aliases added only \AliasGainPayroll\%, \AliasGainIncident\%
+and \AliasGainResearch\%, a small gain to weigh against their possible cost in
+reading accuracy. The auth tag costs about
+\TagTokPerLinePayroll\ tokens per line, which increased the token count by
+\AuthOverPayroll\%, \AuthOverIncident\% and \AuthOverResearch\% relative to
+SCAP with aliases. Integrity is therefore not free; the last row of Table~\ref{tab:ablation}
+shows the saving that remains with the tag on.
+
+\subsection{Break-even}
+
+\begin{table}[t]
+\centering
+\caption{Break-even record count, spec included: median [min--max] over 10
+seeds / median with specs excluded. $^\dagger$Our re-implementations.}
+\label{tab:breakeven}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison & Payroll & Incident & Research\\
+\midrule
+\csname @@input\endcsname generated/tab_breakeven.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cumulative.pdf}
+\caption{Cumulative tokens (o200k\_base) including each format's specification,
+seed 0, first 60 records. The dash-dotted line marks the break-even with compact
+JSON.}
+\label{fig:cumulative}
+\end{figure*}
+
+Including its \SpecTok-token specification, SCAP became cheaper than compact
+JSON after a median of \BEPayroll, \BEIncident\ and \BEResearch\ records and
+stayed cheaper for the rest of every run (Table~\ref{tab:breakeven},
+Fig.~\ref{fig:cumulative}). Below these counts, compact JSON is cheaper. The
+specification is charged once here; if a deployment re-sends it with every
+model call, the break-even moves accordingly (Section~\ref{sec:discussion}).
+Break-even with the auth tag on was not computed in this draft
+\RESULT{break-even with auth tag}.
+
+\subsection{Losslessness}
+All \LossWlExact\ of \LossWlRecords\ workload records (3 workloads $\times$ 10
+seeds $\times$ 8 option combinations) and all \LossRndExact\ of
+\LossRndRecords\ records in \LossRndStreams\ random adversarial streams
+round-tripped exactly, with \LossRndErrors\ encoder or decoder errors. The
+unit and property-based test suite (32 tests, two of them property-based with up to 700 generated
+Hypothesis examples in total) passes. This is evidence for, not proof of, the argument in
+Section~\ref{sec:design}.
+
+\subsection{Tamper and replay detection}
+
+\begin{table}[t]
+\centering
+\caption{Share of mutated streams rejected by the decoder (\%), \TamperTrials\
+trials per row. Rejection by JSON or by SCAP without a tag is incidental
+(parse errors), not a security property.}
+\label{tab:tamper}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mutation & JSON (compact) & SCAP & SCAP + tag\\
+\midrule
+\csname @@input\endcsname generated/tab_tamper.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the tag, every substitution, replay, swap, inner deletion and forged
+append was rejected, and no truncation was (Table~\ref{tab:tamper}). In
+\ForgeTrials\ random guesses, \ForgeAccepted\ tags verified, consistent with
+the expected \ForgeExpected. A 0\% observed acceptance does not show a
+rate below $2^{-24}$; it shows that the implementation behaves as the
+analysis predicts at this sample size.
+
+\subsection{Speed}
+On payroll, the pure-Python reference implementation encoded a record in
+about \EncDelta\,$\mu$s and decoded it in \DecDelta\,$\mu$s (\EncAuth\ and
+\DecAuth\,$\mu$s with aliases and tag), against \DecJson\,$\mu$s for a JSON
+encode-and-parse round trip with the C-accelerated standard library. Both are
+negligible next to LLM latency.
+
+\subsection{LLM reading accuracy}
+\RESULT{Exact-match accuracy per format and model with Wilson 95\% CIs}\pending\\
+\RESULT{Accuracy per SCAP stratum: literal vs.\ delta-elided vs.\ alias}\pending\\
+\RESULT{Input tokens per correct answer, spec included, per format}\pending
+
+Until these are measured, no claim in this paper about SCAP's token savings
+should be read as a claim that LLMs can use SCAP transcripts as reliably as
+JSON.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Where SCAP helps.} Long channels with few record shapes and many
+repeated values: payroll and incident, where most records share a schema and
+consecutive records share fields, saw over half the tokens removed.
+
+\textbf{Where it does not.} (i)~Short exchanges: below roughly
+\BEPayroll--\BEResearch\ records the specification costs more than it saves.
+(ii)~Free-text-heavy payloads: on research the gain fell to
+\RedResearch\%. (iii)~Isolated reading: a reference line such as
+\texttt{4|||\textasciitilde7|18} is meaningless without the lines before it, so
+any consumer that sees single messages (logs sampled out of order, a model
+given only the latest message) must first decode with the full state.
+(iv)~Integrity on top: the tag gave back \AuthOverResearch--\AuthOverPayroll\%
+of the tokens. (v)~Reading accuracy, if the pending study shows that models
+misread delta-elided or aliased fields, would turn token savings into errors.
+
+\textbf{Break-even in practice.} Our break-even charges the specification once.
+LLM APIs are stateless, so in an agent loop the specification and the
+transcript are re-sent on each call; both then scale with the number of calls,
+and the per-call break-even is the record count we report. Prompt caching
+\TODO{CITATION NEEDED: provider documentation on prompt caching} can reduce the
+cost of re-sent prefixes for all formats alike.
+
+\textbf{Where to decode.} If a harness decodes SCAP to JSON before a model sees
+it, token savings apply only on the wire and in stored transcripts, not in the
+model's context. SCAP's token benefit for LLMs therefore depends on models
+reading SCAP directly, which is exactly the open question of
+Section~\ref{sec:reading}.
+
+\section{Limitations and Threats to Validity}
+\label{sec:limits}
+\label{sec:threats}
+\textbf{Construct validity.} Token counts from cl100k and o200k may differ
+from what other providers bill; the Anthropic counts are pending. Reading
+accuracy, the property that matters most for LLM use, is not yet measured.
+
+\textbf{Internal validity.} The AACP-style and ACCP-style encoders are our
+interpretations of drafts that leave escaping and several mappings
+unspecified, and we omitted features (ACCP references, tiers and registry
+defaults; AACP's LLM-assisted encoding) that could reduce their cost.
+Our results must not be read as measurements of those protocols.
+
+\textbf{External validity.} All three workloads were written by us, with
+regular structure, a few schemas each, and synthetic text from a small
+vocabulary. Real agent traffic may have more shapes, more nesting and more
+unique text, all of which reduce SCAP's advantage. Results on real logs are
+pending\pending.
+
+\textbf{Design limitations.} SCAP needs ordered, reliable delivery and full
+state; a lost line desynchronizes the receiver (detected only with the tag).
+There is no resynchronization mechanism, no schema evolution beyond
+defining a new shape, no end-of-stream marker, and no session binding in the
+tag. Aliases cover only top-level strings, and the alias table is unbounded up
+to a fixed cap.
+
+\section{Conclusion and Future Work}
+SCAP is a small, lossless encoding for long-lived agent channels. On our own
+synthetic workflows it used \RedResearch--\RedPayroll\% fewer tokens than
+compact JSON, recovered its specification after about \BEPayroll--\BEResearch\
+records, and, with a 24-bit counter-bound tag, rejected all in-session tampering
+we tried except truncation, at a cost of \AuthOverResearch--\AuthOverPayroll\%
+more tokens. The most important open question is whether LLMs read SCAP
+accurately, particularly delta-elided and aliased fields. Future work: run the
+reading study and Anthropic token counts; evaluate on real agent logs; add a
+tagged end-of-stream record, session binding and resynchronization; and
+compare against the official ACCP and AACP implementations when available.
+
+\section{Reproducibility}
+\label{sec:repro}
+Code: \TODO{CODE URL / archive DOI}. Requirements: Python 3.13, tiktoken 0.14.0,
+numpy, scipy, matplotlib, pytest, hypothesis, rich; Node.js only to rebuild the
+tokenizer cache. Commands, from the artifact root:
+\begin{lstlisting}
+npm pack tiktoken@1 && tar xzf tiktoken-*.tgz
+python3 build_tokcache.py package/encoders
+python3 -m pytest -q tests          # 32 tests
+python3 run_experiments.py --seeds 10 --tamper-trials 2000
+python3 make_tables.py && python3 make_figures.py
+cd paper && pdflatex main && bibtex main \
+  && pdflatex main && pdflatex main
+# Pending (needs API credentials; costs money):
+python3 api_experiments.py count --model <model-id>
+python3 api_experiments.py read  --model <model-id> \
+  --seeds 0 1 2 --questions 50
+\end{lstlisting}
+\texttt{make\_spec.py} regenerates the language specification and its test
+vectors from the implementation; \texttt{scap\_dashboard.py} streams a
+workload through every format and, given API keys in environment variables,
+queries Gemini, Claude or OpenAI-compatible models live.
+\texttt{run\_experiments.py} took about 3 minutes on one CPU core.
+\texttt{results/env.json} records the interpreter, library versions and seeds.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
