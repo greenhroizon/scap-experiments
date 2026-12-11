@@ -29,6 +29,24 @@ import sys
 
 import scap
 from formats import FORMATS
+from run_experiments import spec as _base_spec
+
+# Formats used in the reading study: the seven of the offline experiments plus
+# `scap_guided`, which is SCAP (delta coding, no aliases) given a longer
+# specification with a step-by-step lookup procedure and a worked example.
+# Only SCAP received a revised specification; the paper says so.
+READ_FORMATS = list(FORMATS) + ["scap_guided"]
+HERE_SPECS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "specs")
+
+
+def read_spec(fmt):
+    if fmt == "scap_guided":
+        return open(os.path.join(HERE_SPECS, "scap_guided.txt"), encoding="utf-8").read()
+    return _base_spec(fmt)
+
+
+def read_encode(fmt, msgs, wl):
+    return encode("scap" if fmt == "scap_guided" else fmt, msgs, wl)
 from run_experiments import spec, encode
 from workloads import WORKLOADS
 
@@ -93,7 +111,7 @@ def _stratum(enc_lines, k, field_idx, schema_keys):
     return "alias" if fields[field_idx].startswith("~") else "literal"
 
 
-def make_items(seeds, n_questions, rng_seed=99, numbered=False):
+def make_items(seeds, n_questions, rng_seed=99, numbered=False, formats=None):
     items = []
     for wl, gen in WORKLOADS.items():
         for s in seeds:
@@ -105,8 +123,8 @@ def make_items(seeds, n_questions, rng_seed=99, numbered=False):
                 k = r.randrange(len(msgs))
                 field = r.choice(list(msgs[k]))
                 qs.append((k, field))
-            for fmt in FORMATS:
-                transcript = encode(fmt, msgs, wl)
+            for fmt in (formats or READ_FORMATS):
+                transcript = read_encode(fmt, msgs, wl)
                 if numbered:
                     transcript = number_lines(fmt, msgs, transcript)
                 for qi, (k, field) in enumerate(qs):
@@ -116,7 +134,7 @@ def make_items(seeds, n_questions, rng_seed=99, numbered=False):
                         workload=wl, seed=s, format=fmt, numbered=numbered,
                         record=k + 1, field=field, gold=msgs[k][field],
                         stratum=_stratum(scap_lines, k + 1, idx, list(msgs[k])),
-                        prompt=(NUM_NOTE if numbered else "") + PROMPT.format(spec=spec(fmt), transcript=transcript,
+                        prompt=(NUM_NOTE if numbered else "") + PROMPT.format(spec=read_spec(fmt), transcript=transcript,
                                              k=k + 1, field=field)))
     return items
 
@@ -159,7 +177,11 @@ def main():
                          "anthropic:claude-opus-5-5, openai:gpt-4o-mini")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--questions", type=int, default=50)
-    ap.add_argument("--formats", nargs="+", default=list(FORMATS))
+    ap.add_argument("--formats", nargs="+", default=READ_FORMATS)
+    ap.add_argument("--max-tokens", type=int, default=4096,
+                    help="output-token limit per answer (reasoning included); same for all formats")
+    ap.add_argument("--run-tag", default="",
+                    help="suffix for the results file, to keep separate runs apart (e.g. run2)")
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     ap.add_argument("--workers", type=int, default=1,
                     help="parallel requests for `read` (mind the provider's rate limits)")
@@ -183,6 +205,8 @@ def main():
     import providers
     client = providers.make(a.provider)
     tag = f"{client.name}_{client.model}".replace("/", "_").replace(":", "-")
+    if getattr(a, "run_tag", ""):
+        tag += "__" + a.run_tag
 
     if a.cmd == "models":
         for m in client.list_models():
@@ -195,9 +219,9 @@ def main():
             for s in a.seeds:
                 msgs = gen(s)
                 for fmt in a.formats:
-                    text = encode(fmt, msgs, wl)
+                    text = read_encode(fmt, msgs, wl)
                     for with_spec in (False, True):
-                        content = (spec(fmt) + "\n\n" + text) if with_spec else text
+                        content = (read_spec(fmt) + "\n\n" + text) if with_spec else text
                         n = client.count(content)
                         rows.append(dict(workload=wl, seed=s, format=fmt, spec=with_spec,
                                          provider=client.name, model=client.model,
@@ -208,7 +232,7 @@ def main():
 
     # read
     conds = [False, True] if a.both else [a.numbered]
-    items = [it for c in conds for it in make_items(a.seeds, a.questions, numbered=c)
+    items = [it for c in conds for it in make_items(a.seeds, a.questions, numbered=c, formats=a.formats)
              if it["format"] in a.formats]
     # Question-major order: if a run stops early (daily quota), every finished
     # question already has all formats and both conditions, and all workloads
@@ -222,7 +246,16 @@ def main():
     path = os.path.join(a.out, f"reading_{tag}.jsonl")
     done = set()
     if os.path.exists(path):
-        done = {json.loads(l)["id"] for l in open(path)}
+        # drop a half-written last line (e.g. the run was stopped mid-write)
+        with open(path, "rb+") as f:
+            data = f.read()
+            if data and not data.endswith(b"\n"):
+                f.truncate(data.rfind(b"\n") + 1)
+        for l in open(path, encoding="utf-8"):
+            try:
+                done.add(json.loads(l)["id"])
+            except ValueError:
+                pass
     todo = [it for it in items if it["id"] not in done]
 
     import threading
@@ -244,7 +277,7 @@ def main():
         if stop.is_set():
             return None
         try:
-            ans = client.ask(it["prompt"])
+            ans = client.ask(it["prompt"], max_tokens=a.max_tokens)
         except providers.DailyLimitError as e:
             if not stop.is_set():
                 print("DAILY LIMIT reached; stopping. Re-run later to resume.", str(e)[:200], flush=True)
@@ -268,7 +301,12 @@ def main():
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             f.flush()
             print(rec["id"], rec["correct"], flush=True)
-    have = {json.loads(l)["id"] for l in open(path)}
+    have = set()
+    for l in open(path, encoding="utf-8"):
+        try:
+            have.add(json.loads(l)["id"])
+        except ValueError:
+            pass
     left = sum(it["id"] not in have for it in items)
     print(f"remaining items for {tag}: {left}", flush=True)
     return 3 if stop.is_set() else 0

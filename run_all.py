@@ -32,7 +32,18 @@ RES = os.path.join(HERE, "results")
 PY = sys.executable
 # UTF-8 file I/O in every child process (Windows defaults to a legacy code page).
 os.environ["PYTHONUTF8"] = "1"
-FORMATS = 7
+FORMATS = 8          # 7 formats + scap_guided (see api_experiments.READ_FORMATS)
+RUN_TAG = ""
+T0 = time.time()         # set from --run-tag; keeps separate runs in separate files
+
+
+def run_info_name():
+    return f"run_info{'_' + RUN_TAG if RUN_TAG else ''}.json"
+
+
+def mtag(m):
+    t = m.replace("/", "_").replace(":", "-")
+    return t + ("__" + RUN_TAG if RUN_TAG else "")
 WORKLOADS = 3
 
 # Soft preference when picking free models automatically (first match wins);
@@ -184,9 +195,9 @@ def llm(a, run):
     say("key limits:", json.dumps(info))
     step(2)
     prev = {}
-    if os.path.exists(os.path.join(RES, "run_info.json")):
+    if os.path.exists(os.path.join(RES, run_info_name())):
         try:
-            prev = json.load(open(os.path.join(RES, "run_info.json")))
+            prev = json.load(open(os.path.join(RES, run_info_name())))
         except ValueError:
             pass
     if not a.models and prev.get("models"):
@@ -204,7 +215,7 @@ def llm(a, run):
         say(f"free-model requests left today: {daily['remaining']} of {daily.get('limit')}")
         if daily["remaining"] < per_model * len(models):
             say("this will take more than one day of quota; the run resumes when re-started.")
-    json.dump(run, open(os.path.join(RES, "run_info.json"), "w"), indent=1)
+    json.dump(run, open(os.path.join(RES, run_info_name()), "w"), indent=1)
 
     step(3)
     attempt = 0
@@ -212,7 +223,7 @@ def llm(a, run):
         attempt += 1
         status = run_models(a, models, per_model)
         run["llm_status"] = status
-        json.dump(run, open(os.path.join(RES, "run_info.json"), "w"), indent=1)
+        json.dump(run, open(os.path.join(RES, run_info_name()), "w"), indent=1)
         left = {m: remaining(m, a) for m in models}
         if all(v == 0 for v in left.values()):
             say("all LLM requests are complete.")
@@ -235,7 +246,7 @@ def llm(a, run):
 def remaining(m, a):
     sys.path.insert(0, HERE)
     import api_experiments as A
-    path = os.path.join(RES, "reading_openrouter_" + m.replace("/", "_").replace(":", "-") + ".jsonl")
+    path = os.path.join(RES, f"reading_openrouter_{mtag(m)}.jsonl")
     have = set()
     if os.path.exists(path):
         for line in open(path, encoding="utf-8"):
@@ -244,23 +255,27 @@ def remaining(m, a):
             except ValueError:
                 pass
     ids = [it["id"] for c in (False, True) for it in A.make_items(a.seeds, a.questions, numbered=c)]
+    if not ids:
+        return 0
     return sum(i not in have for i in ids)
 
 
 def run_models(a, models, per_model):
+    global T0
+    T0 = time.time()
     procs = []
     rpm = max(1.0, a.rpm / len(models))
     for m in models:
-        tag = m.replace("/", "_").replace(":", "-")
-        log = open(os.path.join(RES, f"log_openrouter_{tag}.txt"), "a")
+        log = open(os.path.join(RES, f"log_openrouter_{mtag(m)}.txt"), "a")
         log.write(f"=== run started {datetime.datetime.now().isoformat(timespec='seconds')} ===\n")
         log.flush()
         args = [PY, "api_experiments.py", "read", "--provider", f"openrouter:{m}", "--both",
                 "--seeds", *map(str, a.seeds), "--questions", str(a.questions),
+                "--max-tokens", str(a.max_tokens), *(["--run-tag", RUN_TAG] if RUN_TAG else []),
                 "--workers", "2", "--rpm", f"{rpm:.2f}"]
         say("start", m)
         procs.append((m, subprocess.Popen(args, cwd=HERE, stdout=log, stderr=subprocess.STDOUT), log))
-    watch(procs, per_model)
+    watch(procs, per_model, getattr(a, "max_minutes", 0))
     status = {}
     for m, p, log in procs:
         log.close()
@@ -271,13 +286,13 @@ def run_models(a, models, per_model):
     return status
 
 
-def watch(procs, per_model):
+def watch(procs, per_model, max_minutes=0):
     """Live progress bars: one per model plus a total, with accuracy so far."""
     from rich.progress import (BarColumn, MofNCompleteColumn, Progress, TaskProgressColumn,
                                TextColumn, TimeElapsedColumn, TimeRemainingColumn)
-    files = {m: os.path.join(RES, "reading_openrouter_" + m.replace("/", "_").replace(":", "-") + ".jsonl")
+    files = {m: os.path.join(RES, f"reading_openrouter_{mtag(m)}.jsonl")
              for m, _, _ in procs}
-    logs = {m: os.path.join(RES, "log_openrouter_" + m.replace("/", "_").replace(":", "-") + ".txt")
+    logs = {m: os.path.join(RES, f"log_openrouter_{mtag(m)}.txt")
             for m, _, _ in procs}
     stats = {m: dict(n=0, pos=0, plain=[0, 0], num=[0, 0]) for m in files}
 
@@ -319,6 +334,17 @@ def watch(procs, per_model):
         total = prog.add_task("", total=per_model * len(files), name="TOTAL", info="")
         while True:
             running = any(p.poll() is None for _, p, _ in procs)
+            if running and max_minutes and time.time() - T0 > max_minutes * 60:
+                say(f"time limit of {max_minutes} min reached; stopping (answers so far are kept)")
+                for _, p, _ in procs:
+                    if p.poll() is None:
+                        p.terminate()
+                for _, p, _ in procs:
+                    try:
+                        p.wait(timeout=30)
+                    except subprocess.TimeoutExpired:
+                        p.kill()
+                running = False
             for m, p, _ in procs:
                 errs, daily = refresh(m)
                 st = stats[m]
@@ -338,7 +364,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", help="OpenRouter model ids (default: pick free ones)")
     ap.add_argument("--n-models", type=int, default=2, help="free models to pick automatically")
-    ap.add_argument("--questions", type=int, default=4, help="questions per workload and seed")
+    ap.add_argument("--questions", type=int, default=8, help="questions per workload and seed")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--rpm", type=float, default=16, help="total requests/minute (free limit is 20)")
     ap.add_argument("--min-context", type=int, default=32000)
@@ -346,6 +372,12 @@ def main():
     ap.add_argument("--tamper-trials", type=int, default=2000)
     ap.add_argument("--redo-offline", action="store_true")
     ap.add_argument("--skip-llm", action="store_true")
+    ap.add_argument("--max-tokens", type=int, default=16384,
+                    help="output-token limit per answer, same for every format (reasoning included)")
+    ap.add_argument("--max-minutes", type=float, default=0,
+                    help="stop the LLM step after this many minutes (0 = no limit); re-run to resume")
+    ap.add_argument("--run-tag", default="run2",
+                    help="name of this run; results go to files ending in __<tag>")
     ap.add_argument("--until-done", action="store_true",
                     help="keep retrying (after daily-limit resets) until every request is done, "
                          "then build the PDF")
@@ -353,13 +385,15 @@ def main():
                     help="with --until-done: wait this long after a daily-limit stop")
     ap.add_argument("--report-only", action="store_true", help="only rebuild the PDF from results/")
     a = ap.parse_args()
+    global RUN_TAG
+    RUN_TAG = a.run_tag
 
     check_deps()
     os.makedirs(RES, exist_ok=True)
     run = {"started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
            "provider": "OpenRouter (free models)", "python": sys.version.split()[0],
            "platform": sys.platform}
-    old = os.path.join(RES, "run_info.json")
+    old = os.path.join(RES, run_info_name())
     if os.path.exists(old):
         try:
             prev = json.load(open(old))
@@ -377,22 +411,23 @@ def main():
     only = []
     if run.get("models") or a.models:
         only = ["--models", *(run.get("models") or a.models)]
-    sh([PY, "analyze_api.py", "--questions", str(a.questions), *only], allow_fail=True,
+    sh([PY, "analyze_api.py", "--questions", str(a.questions), *only,
+        *(["--run-tag", RUN_TAG] if RUN_TAG else [])], allow_fail=True,
        label="analysis")
     sh([PY, "make_tables.py"], allow_fail=True, label="paper tables")
     sh([PY, "make_figures.py"], allow_fail=True, label="paper figures")
     step(5)
     stamp = datetime.date.today().isoformat()
-    pdf = os.path.join(RES, f"SCAP_results_{stamp}.pdf")
-    sh([PY, "make_report.py", "--out", pdf], label="results PDF")
-    zpath = os.path.join(HERE, f"SCAP_results_{stamp}.zip")
+    pdf = os.path.join(RES, f"SCAP_results_{RUN_TAG + '_' if RUN_TAG else ''}{stamp}.pdf")
+    sh([PY, "make_report.py", "--out", pdf, "--run-info", run_info_name()], label="results PDF")
+    zpath = os.path.join(HERE, f"SCAP_results_{RUN_TAG + '_' if RUN_TAG else ''}{stamp}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for root, _, files in os.walk(RES):
             for f in files:
                 p = os.path.join(root, f)
                 z.write(p, os.path.relpath(p, HERE))
     if run.get("llm_complete"):
-        open(os.path.join(RES, "ALL_DONE.txt"), "w").write(
+        open(os.path.join(RES, f"ALL_DONE{'_' + RUN_TAG if RUN_TAG else ''}.txt"), "w").write(
             f"Finished {run['finished']}. Send {os.path.basename(pdf)} and {os.path.basename(zpath)}.\n")
     say("DONE" + ("" if run.get("llm_complete") or a.skip_llm or a.report_only
                   else " (LLM test not complete yet - this PDF is partial)"))

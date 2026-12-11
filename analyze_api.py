@@ -18,10 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 GEN = os.path.join(HERE, "paper", "generated")
 FMTS = ["json_pretty", "json_compact", "natural_language", "aacp_style",
-        "accp_style", "scap", "scap_alias"]
+        "accp_style", "scap", "scap_alias", "scap_guided"]
 NAMES = {"json_pretty": "JSON (pretty)", "json_compact": "JSON (compact)",
          "natural_language": "NL template", "aacp_style": "AACP-style$^\\dagger$",
-         "accp_style": "ACCP-style$^\\dagger$", "scap": "SCAP", "scap_alias": "SCAP + aliases"}
+         "accp_style": "ACCP-style$^\\dagger$", "scap": "SCAP", "scap_alias": "SCAP + aliases",
+         "scap_guided": "SCAP, guided spec$^\\ddagger$"}
 WL = ["payroll", "incident", "research"]
 STRATA = ["literal", "delta", "alias"]
 
@@ -64,6 +65,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", type=int, default=10)
     ap.add_argument("--models", nargs="+", help="only these model ids (others are ignored)")
+    ap.add_argument("--run-tag", default="", help="only results files of this run")
     a = ap.parse_args()
     os.makedirs(GEN, exist_ok=True)
     out, macros = {"reading": {}, "count": {}}, []
@@ -72,19 +74,20 @@ def main():
     for path in sorted(glob.glob(os.path.join(RES, "count_*.json"))):
         rows = json.load(open(path))
         model = rows[0]["model"]
+        CF = [f for f in FMTS if any(r["format"] == f for r in rows)]
         agg = collections.defaultdict(list)
         for r in rows:
             agg[(r["workload"], r["format"], r["spec"])].append(r["input_tokens"])
         cnt = {}
         for wl in WL:
-            for f in FMTS:
+            for f in CF:
                 for sp in (False, True):
                     v = agg[(wl, f, sp)]
                     cnt[f"{wl}/{f}/spec={sp}"] = sum(v) / len(v)
         # paired (per-seed) reduction vs compact JSON, spec excluded
         red = {}
         for wl in WL:
-            for f in FMTS:
+            for f in CF:
                 per = []
                 seeds = sorted({r["seed"] for r in rows})
                 for s in seeds:
@@ -95,7 +98,7 @@ def main():
         out["count"][model] = dict(mean_tokens=cnt, reduction_vs_json_compact_pct=red,
                                    seeds=sorted({r["seed"] for r in rows}))
         lines = []
-        for f in FMTS:
+        for f in CF:
             row = [NAMES[f]]
             for wl in WL:
                 row.append(f"{cnt[f'{wl}/{f}/spec=False']:,.0f} ({red[f'{wl}/{f}'] + 0.0:+.1f}\\%)")
@@ -112,12 +115,18 @@ def main():
     # --------------------------------------------------------------- reading
     keep = None
     if a.models:
-        keep = {m.replace("/", "_").replace(":", "-") for m in a.models}
+        keep = {m.replace("/", "_").replace(":", "-") + ("__" + a.run_tag if a.run_tag else "")
+                for m in a.models}
     for path in sorted(glob.glob(os.path.join(RES, "reading_*.jsonl"))):
         if keep is not None and not any(path.endswith("_" + k + ".jsonl") for k in keep):
             print("ignoring", os.path.basename(path))
             continue
-        recs = [json.loads(l) for l in open(path)]
+        recs = []
+        for l in open(path, encoding="utf-8"):
+            try:
+                recs.append(json.loads(l))
+            except ValueError:
+                pass
         by = {}
         for r in recs:
             wl, s, qi, fmt, num = parse_id(r["id"])
@@ -125,20 +134,27 @@ def main():
                 continue
             by[(num, wl, s, qi, fmt)] = r
         model = recs[0]["model"] if recs else "?"
+        RF = [f for f in FMTS if any(k[4] == f for k in by)]
         tag = os.path.basename(path)[len("reading_"):-len(".jsonl")]
         res_model = {}
         for num in (False, True):
             qs = sorted({k[1:4] for k in by if k[0] == num})
-            full = [q for q in qs if all((num,) + q + (f,) in by for f in FMTS)]
+            full = [q for q in qs if all((num,) + q + (f,) in by for f in RF)]
             if not full:
                 continue
             cond = "numbered" if num else "plain"
             fm = {}
-            for f in FMTS:
+            for f in RF:
                 rs = [by[(num,) + q + (f,)] for q in full]
                 k = sum(r["correct"] for r in rs)
                 p, lo, hi = wilson(k, len(rs))
                 tin = sum(r["input_tokens"] or 0 for r in rs)
+                tout = sum(r["output_tokens"] or 0 for r in rs)
+                cut = [r for r in rs if r.get("stop_reason") in ("length", "MAX_TOKENS", "max_tokens")]
+                fin = [r for r in rs if r not in cut]
+                kf = sum(r["correct"] for r in fin)
+                pf, lof, hif = wilson(kf, len(fin))
+                outs_fin = sorted(r["output_tokens"] or 0 for r in fin)
                 strata = {}
                 for st in STRATA:
                     ss = [r for r in rs if r["stratum"] == st]
@@ -153,11 +169,18 @@ def main():
                              input_tokens=tin,
                              tokens_per_correct=(tin / k) if k else None,
                              mean_input_tokens=tin / len(rs),
-                             max_tokens_stops=sum(r.get("stop_reason") == "MAX_TOKENS" for r in rs),
+                             max_tokens_stops=len(cut),
+                             output_tokens=tout, mean_output_tokens=tout / len(rs),
+                             median_output_tokens_finished=(outs_fin[len(outs_fin) // 2] if outs_fin else None),
+                             total_tokens_per_correct=((tin + tout) / k) if k else None,
+                             finished=len(fin), correct_if_finished=kf,
+                             acc_if_finished=pf, acc_if_finished_lo=lof, acc_if_finished_hi=hif,
+                             wrong_finished=len(fin) - kf,
+                             mean_latency_s=sum(r.get("latency_s") or 0 for r in rs) / len(rs),
                              strata=strata, per_workload=per_wl,
                              models_reported=sorted({r["model"] for r in rs}))
             # paired tests vs compact JSON
-            for f in FMTS:
+            for f in RF:
                 if f == "json_compact":
                     continue
                 b = c = 0
@@ -188,23 +211,25 @@ def main():
             if cond not in R:
                 continue
             fm = R[cond]["formats"]
-            acc_lines.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{mtex}, {cond}}} "
+            acc_lines.append(f"\\multicolumn{{7}}{{l}}{{\\textit{{{mtex}, {cond} condition}} "
                              f"({R[cond]['questions']} questions per format)}}\\\\")
-            for f in FMTS:
+            for f in [f for f in FMTS if f in fm]:
                 d = fm[f]
                 tpc = f"{d['tokens_per_correct']:,.0f}" if d["tokens_per_correct"] else "--"
                 pv = d.get("vs_json_compact")
                 pstr = "--" if pv is None else (f"{pv['p']:.3f}" if pv["p"] >= 0.001 else "$<$0.001")
-                acc_lines.append(f"\\quad {NAMES[f]} & {100 * d['acc']:.1f} & "
-                                 f"[{100 * d['lo']:.1f}, {100 * d['hi']:.1f}] & {tpc} & {pstr}\\\\")
+                ttc = f"{d['total_tokens_per_correct']:,.0f}" if d["total_tokens_per_correct"] else "--"
+                acc_lines.append(f"\\quad {NAMES[f]} & {d['k']}/{d['n']} [{100 * d['lo']:.0f}, {100 * d['hi']:.0f}] & "
+                                 f"{d['max_tokens_stops']} & {d['mean_input_tokens']:,.0f} & "
+                                 f"{d['mean_output_tokens']:,.0f} & {ttc} & {pstr}\\\\")
             acc_lines.append("\\midrule")
             st_lines.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{mtex}, {cond}}}}}\\\\")
             n_st = R[cond]["strata_counts"]
-            for f in FMTS:
+            for f in [f for f in FMTS if f in fm]:
                 cells = [NAMES[f]]
                 for st in STRATA:
                     s = fm[f]["strata"][st]
-                    cells.append(f"{100 * s['acc']:.0f} [{100 * s['lo']:.0f}, {100 * s['hi']:.0f}]")
+                    cells.append(f"{s['k']}/{s['n']}")
                 st_lines.append("\\quad " + " & ".join(cells) + "\\\\")
             st_lines.append("\\midrule")
             # macros
@@ -212,11 +237,23 @@ def main():
             macros.append(f"\\newcommand{{\\{p}N}}{{{R[cond]['questions']}}}")
             for st in STRATA:
                 macros.append(f"\\newcommand{{\\{p}N{macro_name(st)}}}{{{n_st[st]}}}")
-            for f in FMTS:
+            for f in [f for f in FMTS if f in fm]:
                 d = fm[f]
                 macros.append(f"\\newcommand{{\\{p}{macro_name(f)}}}{{{100 * d['acc']:.1f}}}")
                 if d["tokens_per_correct"]:
                     macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TPC}}{{{d['tokens_per_correct']:,.0f}}}")
+                if d["total_tokens_per_correct"]:
+                    macros.append(f"\\newcommand{{\\{p}{macro_name(f)}TTC}}{{{d['total_tokens_per_correct']:,.0f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}K}}{{{d['k']}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Cut}}{{{d['max_tokens_stops']}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Fin}}{{{d['finished']}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}KFin}}{{{d['correct_if_finished']}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}In}}{{{d['mean_input_tokens']:,.0f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Out}}{{{d['mean_output_tokens']:,.0f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}OutMed}}{{{d['median_output_tokens_finished'] or 0:,.0f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Lo}}{{{100 * d['lo']:.1f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Hi}}{{{100 * d['hi']:.1f}}}")
+                macros.append(f"\\newcommand{{\\{p}{macro_name(f)}Lat}}{{{d['mean_latency_s']:.1f}}}")
                 for st in STRATA:
                     macros.append(f"\\newcommand{{\\{p}{macro_name(f, st)}}}{{{100 * d['strata'][st]['acc']:.0f}}}")
                 pv = d.get("vs_json_compact")
@@ -230,7 +267,7 @@ def main():
             if cond in out["reading"][tag]:
                 fm = out["reading"][tag][cond]["formats"]
                 print(tag, cond, out["reading"][tag][cond]["questions"],
-                      {f: f"{100 * fm[f]['acc']:.0f}%" for f in FMTS})
+                      {f: f"{100 * fm[f]['acc']:.0f}%" for f in FMTS if f in fm})
 
 
 if __name__ == "__main__":

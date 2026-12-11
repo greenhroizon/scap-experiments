@@ -12,6 +12,11 @@ permissions:
   contents: write                # commit results back
   issues: write                  # open an issue (= e-mail to you) when finished
 
+env:
+  RUN_TAG: run2                  # results of this run go to files ending in __run2
+  QUESTIONS: "8"                 # questions per workload and seed (8 x 3 x 3 = 72 per format)
+  MAX_TOKENS: "16384"            # output-token limit per answer, same for every format
+
 concurrency:
   group: scap
   cancel-in-progress: false
@@ -19,14 +24,14 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
       - name: Already finished?
         id: done
         run: |
-          if [ -f results/ALL_DONE.txt ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; echo "All done - nothing to do."; fi
+          if [ -f "results/ALL_DONE_${RUN_TAG}.txt" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; echo "All done - nothing to do."; fi
 
       - uses: actions/setup-python@v5
         if: steps.done.outputs.yes != '1'
@@ -42,27 +47,28 @@ jobs:
         if: steps.done.outputs.yes != '1'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MODELS: ${{ vars.SCAP_MODELS || 'meta/muse-ember-1.1:free' }}
+          MODELS: ${{ vars.SCAP_MODELS || 'meta/muse-ember-1.1:free google/gemma-4-31b-it:free' }}
           COLUMNS: "150"
         run: |
           if [ -z "$OPENROUTER_API_KEY" ]; then echo "::error::Add the repository secret OPENROUTER_API_KEY"; exit 1; fi
-          python run_all.py --models $MODELS --rpm 16
+          python run_all.py --models $MODELS --rpm 16 --run-tag "$RUN_TAG" \
+            --questions "$QUESTIONS" --max-tokens "$MAX_TOKENS" --max-minutes 290
 
       - name: Save results to the repository
         if: always() && steps.done.outputs.yes != '1'
         run: |
           git config user.name "scap-bot"
           git config user.email "scap-bot@users.noreply.github.com"
-          git add -A results paper/generated paper/figures SCAP_results_*.zip 2>/dev/null || true
-          git add -A results
+          git add -A results paper/generated paper/figures
+          git add SCAP_results_*.zip 2>/dev/null || true
           if git diff --cached --quiet; then echo "no new results"; exit 0; fi
           git commit -q -m "SCAP results $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull -q --rebase && git push -q
 
       - name: Tell the owner when everything is finished
-        if: steps.done.outputs.yes != '1' && hashFiles('results/ALL_DONE.txt') != ''
+        if: steps.done.outputs.yes != '1' && hashFiles('results/ALL_DONE_run2.txt') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "SCAP experiments finished" \
+          gh issue create --title "SCAP experiments finished ($RUN_TAG)" \
             --body "All requests are done. Download the results PDF and zip from the repository: results/ and the SCAP_results_*.zip file in the top folder."

@@ -23,10 +23,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 WL = ["payroll", "incident", "research"]
 FMTS = ["json_pretty", "json_compact", "natural_language", "aacp_style",
-        "accp_style", "scap", "scap_alias"]
+        "accp_style", "scap", "scap_alias", "scap_guided"]
 NAME = {"json_pretty": "JSON pretty", "json_compact": "JSON compact",
         "natural_language": "NL template", "aacp_style": "AACP-style*",
-        "accp_style": "ACCP-style*", "scap": "SCAP", "scap_alias": "SCAP+aliases"}
+        "accp_style": "ACCP-style*", "scap": "SCAP", "scap_alias": "SCAP+aliases",
+        "scap_guided": "SCAP guided**"}
 A4 = (8.27, 11.69)
 LINES_PER_PAGE = 78
 
@@ -76,6 +77,9 @@ def table(rows, header):
     return out
 
 
+OFF = FMTS[:7]   # offline experiments cover the seven base formats
+
+
 def offline_section(pdf, S, env):
     L = []
     if env:
@@ -85,7 +89,7 @@ def offline_section(pdf, S, env):
     for wl in WL:
         n = S["tokens"][f"{wl}/json_compact"]["n_msgs"]["mean"]
         rows = []
-        for f in FMTS:
+        for f in OFF:
             d = S["tokens"][f"{wl}/{f}"]
             o = d["o200k_base"]
             rows.append([NAME[f], f"{o['mean']:,.0f}", f"[{o['lo']:,.0f}, {o['hi']:,.0f}]",
@@ -142,7 +146,7 @@ def offline_section(pdf, S, env):
     # chart: token reduction
     fig, ax = plt.subplots(figsize=(8.27, 4.5))
     w = 0.12
-    for i, f in enumerate(FMTS):
+    for i, f in enumerate(OFF):
         ys = [S["tokens"][f"{wl}/{f}"]["o200k_base_vs_json_compact_pct"]["mean"] for wl in WL]
         ax.bar([x + (i - 3) * w for x in range(3)], ys, w, label=NAME[f])
     ax.axhline(0, color="k", lw=0.8)
@@ -166,7 +170,10 @@ def api_section(pdf, A):
           "plain = transcript as encoded (model must count records); numbered = each record prefixed '[k] '.",
           "Only questions answered for ALL 7 formats are counted. tok/correct = provider-reported prompt",
           "tokens summed over all questions / number correct (spec included). p = exact McNemar vs JSON compact.",
-          "Stratum = how SCAP+aliases carries the asked value (literal / delta-elided / alias).", ""]
+          "Stratum = how SCAP+aliases carries the asked value (literal / delta-elided / alias).",
+          "in/q, out/q = mean input / output tokens per question; tot/correct = (in+out) tokens / correct;",
+          "cut = answers stopped by the output-token limit; ok/finished = correct among finished answers.",
+          "**SCAP guided = SCAP (delta, no aliases) with a longer spec incl. a lookup procedure and example.", ""]
     for tag, r in R.items():
         L += [f"MODEL {tag}   provider={r.get('provider')}   model ids reported by API: "
               f"{', '.join(r.get('models_reported', []))}   records in file: {r.get('n_records')}"]
@@ -177,26 +184,30 @@ def api_section(pdf, A):
             L += [f"  condition={cond}: {c['questions']} questions per format; strata "
                   f"{c['strata_counts']}"]
             rows = []
-            for f in FMTS:
+            PF = [f for f in FMTS if f in c["formats"]]
+            for f in PF:
                 d = c["formats"][f]
                 v = d.get("vs_json_compact")
+                ttc = d.get("total_tokens_per_correct")
                 rows.append([NAME[f], f"{d['k']}/{d['n']}", f"{100 * d['acc']:.1f}%",
                              f"[{100 * d['lo']:.1f}, {100 * d['hi']:.1f}]",
                              f"{d['mean_input_tokens']:,.0f}",
-                             f"{d['tokens_per_correct']:,.0f}" if d["tokens_per_correct"] else "-",
+                             f"{d.get('mean_output_tokens', 0):,.0f}",
+                             f"{ttc:,.0f}" if ttc else "-",
                              "-" if not v else f"{v['fmt_only']}/{v['json_only']}",
                              "-" if not v else f"{v['p']:.4f}",
-                             d["max_tokens_stops"]])
-            L += table(rows, ["format", "correct", "acc", "Wilson 95%", "prompt tok", "tok/correct",
-                              "b/c", "p", "cut"])
+                             d["max_tokens_stops"],
+                             f"{d.get('correct_if_finished', '-')}/{d.get('finished', '-')}"])
+            L += table(rows, ["format", "correct", "acc", "Wilson 95%", "in/q", "out/q",
+                              "tot/correct", "b/c", "p", "cut", "ok/finished"])
             rows = []
-            for f in FMTS:
+            for f in PF:
                 st = c["formats"][f]["strata"]
                 rows.append([NAME[f]] + [f"{s['k']}/{s['n']} {100 * s['acc']:.0f}% [{100 * s['lo']:.0f},{100 * s['hi']:.0f}]"
                                          if s["n"] else "-" for s in (st["literal"], st["delta"], st["alias"])])
             L += ["", "  per stratum:"] + table(rows, ["format", "literal", "delta", "alias"])
             rows = []
-            for f in FMTS:
+            for f in PF:
                 pw = c["formats"][f]["per_workload"]
                 rows.append([NAME[f]] + [f"{pw[w]['k']}/{pw[w]['n']}" for w in WL])
             L += ["", "  per workload (correct/asked):"] + table(rows, ["format"] + WL) + [""]
@@ -208,11 +219,12 @@ def api_section(pdf, A):
         fig, axes = plt.subplots(len(conds), 1, figsize=(8.27, 3.6 * len(conds)), squeeze=False)
         for ax, cond in zip(axes[:, 0], conds):
             fm = r[cond]["formats"]
-            acc = [100 * fm[f]["acc"] for f in FMTS]
-            err = [[max(0.0, 100 * (fm[f]["acc"] - fm[f]["lo"])) for f in FMTS],
-                   [max(0.0, 100 * (fm[f]["hi"] - fm[f]["acc"])) for f in FMTS]]
-            ax.bar(range(len(FMTS)), acc, yerr=err, capsize=3, color="#4C78A8")
-            ax.set_xticks(range(len(FMTS)), [NAME[f] for f in FMTS], fontsize=7)
+            PF = [f for f in FMTS if f in fm]
+            acc = [100 * fm[f]["acc"] for f in PF]
+            err = [[max(0.0, 100 * (fm[f]["acc"] - fm[f]["lo"])) for f in PF],
+                   [max(0.0, 100 * (fm[f]["hi"] - fm[f]["acc"])) for f in PF]]
+            ax.bar(range(len(PF)), acc, yerr=err, capsize=3, color="#4C78A8")
+            ax.set_xticks(range(len(PF)), [NAME[f] for f in PF], fontsize=6)
             ax.set_ylim(0, 105)
             ax.set_ylabel("exact match (%)")
             ax.set_title(f"{tag} - {cond} ({r[cond]['questions']} questions, Wilson 95% CI)", fontsize=9)
@@ -227,18 +239,19 @@ def api_section(pdf, A):
             L += ["", f"model {model}, seeds {c['seeds']}"]
             rows = [[NAME[f]] + [f"{c['mean_tokens'][f'{w}/{f}/spec=False']:,.0f} "
                                  f"({c['reduction_vs_json_compact_pct'][f'{w}/{f}']:+.1f}%)" for w in WL]
-                    for f in FMTS]
+                    for f in FMTS if f"payroll/{f}/spec=False" in c["mean_tokens"]]
             L += table(rows, ["format"] + WL)
         text_pages(pdf, "Part C - Provider token counts", L)
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--run-info", default="run_info.json")
     ap.add_argument("--out", default=os.path.join(
         RES, f"SCAP_results_{datetime.date.today().isoformat()}.pdf"))
     a = ap.parse_args()
     S, A, env = load("summary.json"), load("api_summary.json") or {}, load("env.json")
-    run = load("run_info.json") or {}
+    run = load(a.run_info) or {}
     with PdfPages(a.out) as pdf:
         L = [f"Generated: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')}",
              f"Machine: {platform.platform()} / Python {platform.python_version()}", ""]
@@ -251,7 +264,7 @@ def main():
             offline_section(pdf, S, env)
         api_section(pdf, A)
         raw = []
-        for name in ["run_info.json", "api_summary.json", "summary.json", "env.json"]:
+        for name in [a.run_info, "api_summary.json", "summary.json", "env.json"]:
             d = load(name)
             if d is not None:
                 raw += [f"===== {name} ====="] + flat(d) + [""]

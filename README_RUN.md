@@ -90,6 +90,15 @@ The computer must stay on and awake, with the terminal running:
 
 Only one copy may run at a time. Stop any running copy (Ctrl+C) before starting another.
 
+## Run 2 (current defaults)
+
+`run_all.py` now runs "run2": 8 questions per workload and seed (72 per format and
+condition), an output limit of 16,384 tokens for every format, 8 formats (the 7 before plus
+`scap_guided`: SCAP with a longer spec that explains how to look a value up), and in the
+GitHub workflow two free models (`meta/muse-ember-1.1:free`, `google/gemma-4-31b-it:free`).
+That is 1,152 requests per model. Run-2 results go to files ending in `__run2` and do not
+mix with the first run. Change models with the repository variable `SCAP_MODELS`.
+
 ## Run it in the cloud for free (no laptop needed): GitHub Actions
 
 The folder includes `.github/workflows/scap.yml`. In a **private** GitHub repository it runs
