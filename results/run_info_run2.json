@@ -1,8 +1,9 @@
 {
- "started": "2026-12-11T09:34:56+00:00",
+ "started": "2026-12-12T02:29:15+00:00",
  "provider": "OpenRouter (free models)",
  "python": "3.12.16",
  "platform": "linux",
+ "first_started": "2026-12-11T09:34:56+00:00",
  "models": [
   "meta/muse-ember-1.1:free",
   "google/gemma-4-31b-it:free"
@@ -14,9 +15,9 @@
   "limit_remaining": null,
   "usage": 0,
   "free_model_daily_requests": {
-   "used": 596,
+   "used": 0,
    "limit": 50,
-   "remaining": 0
+   "remaining": 50
   },
   "rate_limit": {
    "requests": -1,
@@ -34,7 +35,7 @@
  "rpm_total": 16.0,
  "llm_status": {
   "meta/muse-ember-1.1:free": "complete",
-  "google/gemma-4-31b-it:free": "stopped at daily limit - run again later to resume"
+  "google/gemma-4-31b-it:free": "exit -15"
  },
- "finished": "2026-12-11T12:03:19+00:00"
+ "finished": "2026-12-12T07:19:17+00:00"
 }
