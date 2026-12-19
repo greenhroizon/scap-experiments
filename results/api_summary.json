@@ -4,7 +4,7 @@
    "model": "google/gemma-4-31b-it:free",
    "file": "reading_openrouter_google_gemma-4-31b-it-free__run2.jsonl",
    "provider": "openrouter",
-   "n_records": 160,
+   "n_records": 176,
    "models_reported": [
     "google/gemma-4-31b-it:free"
    ],
