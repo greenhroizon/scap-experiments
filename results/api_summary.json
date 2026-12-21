@@ -4,7 +4,7 @@
    "model": "google/gemma-4-31b-it:free",
    "file": "reading_openrouter_google_gemma-4-31b-it-free__run2.jsonl",
    "provider": "openrouter",
-   "n_records": 223,
+   "n_records": 229,
    "models_reported": [
     "google/gemma-4-31b-it:free"
    ],
@@ -637,6 +637,638 @@
     "strata_counts": {
      "literal": 1,
      "delta": 1,
+     "alias": 0
+    }
+   },
+   "numbered": {
+    "questions": 1,
+    "formats": {
+     "json_pretty": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 17194,
+      "tokens_per_correct": 17194.0,
+      "mean_input_tokens": 17194.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 17198.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 29.416,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": 6131.0,
+       "median_diff": 6131,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "json_compact": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 11063,
+      "tokens_per_correct": 11063.0,
+      "mean_input_tokens": 11063.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 11067.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 13.278,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "natural_language": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 13310,
+      "tokens_per_correct": 13310.0,
+      "mean_input_tokens": 13310.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 13314.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 63.165,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": 2247.0,
+       "median_diff": 2247,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "aacp_style": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 12060,
+      "tokens_per_correct": 12060.0,
+      "mean_input_tokens": 12060.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 12064.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 125.446,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": 997.0,
+       "median_diff": 997,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "accp_style": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 10788,
+      "tokens_per_correct": 10788.0,
+      "mean_input_tokens": 10788.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 10792.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 61.883,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": -275.0,
+       "median_diff": -275,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "scap": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 6222,
+      "tokens_per_correct": 6222.0,
+      "mean_input_tokens": 6222.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 6226.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 0.772,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": -4841.0,
+       "median_diff": -4841,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "scap_alias": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 5896,
+      "tokens_per_correct": 5896.0,
+      "mean_input_tokens": 5896.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 5900.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 0.974,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": -5167.0,
+       "median_diff": -5167,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     },
+     "scap_guided": {
+      "n": 1,
+      "k": 1,
+      "acc": 1.0,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "input_tokens": 6444,
+      "tokens_per_correct": 6444.0,
+      "mean_input_tokens": 6444.0,
+      "max_tokens_stops": 0,
+      "output_tokens": 4,
+      "mean_output_tokens": 4.0,
+      "median_output_tokens_finished": 4,
+      "total_tokens_per_correct": 6448.0,
+      "finished": 1,
+      "correct_if_finished": 1,
+      "acc_if_finished": 1.0,
+      "acc_if_finished_lo": 0.2065493117918027,
+      "acc_if_finished_hi": 1.0,
+      "wrong_finished": 0,
+      "mean_latency_s": 12.983,
+      "strata": {
+       "literal": {
+        "n": 1,
+        "k": 1,
+        "acc": 1.0,
+        "lo": 0.2065493117918027,
+        "hi": 1.0
+       },
+       "delta": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "alias": {
+        "n": 0,
+        "k": 0,
+        "acc": NaN,
+        "lo": NaN,
+        "hi": NaN
+       }
+      },
+      "per_workload": {
+       "payroll": {
+        "n": 1,
+        "k": 1
+       },
+       "incident": {
+        "n": 0,
+        "k": 0
+       },
+       "research": {
+        "n": 0,
+        "k": 0
+       }
+      },
+      "models_reported": [
+       "google/gemma-4-31b-it:free"
+      ],
+      "vs_json_compact": {
+       "fmt_only": 0,
+       "json_only": 0,
+       "p": 1.0
+      },
+      "tokens_vs_json_compact": {
+       "mean_diff": -4619.0,
+       "median_diff": -4619,
+       "wilcoxon_p": 1.0
+      },
+      "named_fields": {
+       "n": 1,
+       "k": 1,
+       "acc": 1.0,
+       "lo": 0.2065493117918027,
+       "hi": 1.0
+      }
+     }
+    },
+    "strata_counts": {
+     "literal": 1,
+     "delta": 0,
      "alias": 0
     }
    }
