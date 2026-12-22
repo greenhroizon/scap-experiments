@@ -4,40 +4,40 @@
    "model": "google/gemma-4-31b-it:free",
    "file": "reading_openrouter_google_gemma-4-31b-it-free__run2.jsonl",
    "provider": "openrouter",
-   "n_records": 255,
+   "n_records": 270,
    "models_reported": [
     "google/gemma-4-31b-it:free"
    ],
    "plain": {
-    "questions": 2,
+    "questions": 3,
     "formats": {
      "json_pretty": {
-      "n": 2,
-      "k": 2,
+      "n": 3,
+      "k": 3,
       "acc": 1.0,
-      "lo": 0.3423802239546494,
+      "lo": 0.43850296436068037,
       "hi": 1.0,
-      "input_tokens": 20366,
-      "tokens_per_correct": 10183.0,
-      "mean_input_tokens": 10183.0,
+      "input_tokens": 27065,
+      "tokens_per_correct": 9021.666666666666,
+      "mean_input_tokens": 9021.666666666666,
       "max_tokens_stops": 0,
-      "output_tokens": 14,
-      "mean_output_tokens": 7.0,
+      "output_tokens": 25,
+      "mean_output_tokens": 8.333333333333334,
       "median_output_tokens_finished": 10,
-      "total_tokens_per_correct": 10190.0,
-      "finished": 2,
-      "correct_if_finished": 2,
+      "total_tokens_per_correct": 9030.0,
+      "finished": 3,
+      "correct_if_finished": 3,
       "acc_if_finished": 1.0,
-      "acc_if_finished_lo": 0.3423802239546494,
+      "acc_if_finished_lo": 0.43850296436068037,
       "acc_if_finished_hi": 1.0,
       "wrong_finished": 0,
-      "mean_latency_s": 110.80850000000001,
+      "mean_latency_s": 78.24333333333334,
       "strata": {
        "literal": {
-        "n": 1,
-        "k": 1,
+        "n": 2,
+        "k": 2,
         "acc": 1.0,
-        "lo": 0.2065493117918027,
+        "lo": 0.3423802239546494,
         "hi": 1.0
        },
        "delta": {
@@ -65,8 +65,8 @@
         "k": 0
        },
        "research": {
-        "n": 1,
-        "k": 1
+        "n": 2,
+        "k": 2
        }
       },
       "models_reported": [
@@ -78,46 +78,46 @@
        "p": 1.0
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 3579.5,
-       "median_diff": 5103,
-       "wilcoxon_p": 0.5
+       "mean_diff": 3073.0,
+       "median_diff": 2060,
+       "wilcoxon_p": 0.25
       },
       "named_fields": {
-       "n": 1,
-       "k": 1,
+       "n": 2,
+       "k": 2,
        "acc": 1.0,
-       "lo": 0.2065493117918027,
+       "lo": 0.3423802239546494,
        "hi": 1.0
       }
      },
      "json_compact": {
-      "n": 2,
-      "k": 1,
-      "acc": 0.5,
-      "lo": 0.09453120463920084,
-      "hi": 0.9054687953607992,
-      "input_tokens": 13203,
-      "tokens_per_correct": 13203.0,
-      "mean_input_tokens": 6601.5,
+      "n": 3,
+      "k": 2,
+      "acc": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691,
+      "input_tokens": 17842,
+      "tokens_per_correct": 8921.0,
+      "mean_input_tokens": 5947.333333333333,
       "max_tokens_stops": 0,
-      "output_tokens": 18,
-      "mean_output_tokens": 9.0,
-      "median_output_tokens_finished": 14,
-      "total_tokens_per_correct": 13221.0,
-      "finished": 2,
-      "correct_if_finished": 1,
-      "acc_if_finished": 0.5,
-      "acc_if_finished_lo": 0.09453120463920084,
-      "acc_if_finished_hi": 0.9054687953607992,
+      "output_tokens": 29,
+      "mean_output_tokens": 9.666666666666666,
+      "median_output_tokens_finished": 11,
+      "total_tokens_per_correct": 8935.5,
+      "finished": 3,
+      "correct_if_finished": 2,
+      "acc_if_finished": 0.6666666666666666,
+      "acc_if_finished_lo": 0.2076595988078242,
+      "acc_if_finished_hi": 0.9385080559790691,
       "wrong_finished": 1,
-      "mean_latency_s": 122.512,
+      "mean_latency_s": 153.63133333333334,
       "strata": {
        "literal": {
-        "n": 1,
-        "k": 0,
-        "acc": 0.0,
-        "lo": 0.0,
-        "hi": 0.7934506882081973
+        "n": 2,
+        "k": 1,
+        "acc": 0.5,
+        "lo": 0.09453120463920084,
+        "hi": 0.9054687953607992
        },
        "delta": {
         "n": 1,
@@ -144,49 +144,49 @@
         "k": 0
        },
        "research": {
-        "n": 1,
-        "k": 0
+        "n": 2,
+        "k": 1
        }
       },
       "models_reported": [
        "google/gemma-4-31b-it:free"
       ],
       "named_fields": {
-       "n": 1,
-       "k": 0,
-       "acc": 0.0,
-       "lo": 0.0,
-       "hi": 0.7934506882081973
+       "n": 2,
+       "k": 1,
+       "acc": 0.5,
+       "lo": 0.09453120463920084,
+       "hi": 0.9054687953607992
       }
      },
      "natural_language": {
-      "n": 2,
-      "k": 1,
-      "acc": 0.5,
-      "lo": 0.09453120463920084,
-      "hi": 0.9054687953607992,
-      "input_tokens": 15557,
-      "tokens_per_correct": 15557.0,
-      "mean_input_tokens": 7778.5,
+      "n": 3,
+      "k": 2,
+      "acc": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691,
+      "input_tokens": 20720,
+      "tokens_per_correct": 10360.0,
+      "mean_input_tokens": 6906.666666666667,
       "max_tokens_stops": 0,
-      "output_tokens": 14,
-      "mean_output_tokens": 7.0,
+      "output_tokens": 25,
+      "mean_output_tokens": 8.333333333333334,
       "median_output_tokens_finished": 10,
-      "total_tokens_per_correct": 15571.0,
-      "finished": 2,
-      "correct_if_finished": 1,
-      "acc_if_finished": 0.5,
-      "acc_if_finished_lo": 0.09453120463920084,
-      "acc_if_finished_hi": 0.9054687953607992,
+      "total_tokens_per_correct": 10372.5,
+      "finished": 3,
+      "correct_if_finished": 2,
+      "acc_if_finished": 0.6666666666666666,
+      "acc_if_finished_lo": 0.2076595988078242,
+      "acc_if_finished_hi": 0.9385080559790691,
       "wrong_finished": 1,
-      "mean_latency_s": 7.2865,
+      "mean_latency_s": 9.304,
       "strata": {
        "literal": {
-        "n": 1,
-        "k": 0,
-        "acc": 0.0,
-        "lo": 0.0,
-        "hi": 0.7934506882081973
+        "n": 2,
+        "k": 1,
+        "acc": 0.5,
+        "lo": 0.09453120463920084,
+        "hi": 0.9054687953607992
        },
        "delta": {
         "n": 1,
@@ -213,8 +213,8 @@
         "k": 0
        },
        "research": {
-        "n": 1,
-        "k": 0
+        "n": 2,
+        "k": 1
        }
       },
       "models_reported": [
@@ -226,46 +226,46 @@
        "p": 1.0
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 1175.0,
-       "median_diff": 1830,
-       "wilcoxon_p": 0.5
+       "mean_diff": 958.0,
+       "median_diff": 524,
+       "wilcoxon_p": 0.25
       },
       "named_fields": {
-       "n": 1,
-       "k": 0,
-       "acc": 0.0,
-       "lo": 0.0,
-       "hi": 0.7934506882081973
+       "n": 2,
+       "k": 1,
+       "acc": 0.5,
+       "lo": 0.09453120463920084,
+       "hi": 0.9054687953607992
       }
      },
      "aacp_style": {
-      "n": 2,
+      "n": 3,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.6576197760453506,
-      "input_tokens": 14392,
+      "hi": 0.5614970356393196,
+      "input_tokens": 19377,
       "tokens_per_correct": null,
-      "mean_input_tokens": 7196.0,
+      "mean_input_tokens": 6459.0,
       "max_tokens_stops": 0,
-      "output_tokens": 12,
-      "mean_output_tokens": 6.0,
+      "output_tokens": 23,
+      "mean_output_tokens": 7.666666666666667,
       "median_output_tokens_finished": 8,
       "total_tokens_per_correct": null,
-      "finished": 2,
+      "finished": 3,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.6576197760453506,
-      "wrong_finished": 2,
-      "mean_latency_s": 138.3835,
+      "acc_if_finished_hi": 0.5614970356393196,
+      "wrong_finished": 3,
+      "mean_latency_s": 166.26266666666666,
       "strata": {
        "literal": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        },
        "delta": {
         "n": 1,
@@ -292,7 +292,7 @@
         "k": 0
        },
        "research": {
-        "n": 1,
+        "n": 2,
         "k": 0
        }
       },
@@ -301,50 +301,50 @@
       ],
       "vs_json_compact": {
        "fmt_only": 0,
-       "json_only": 1,
-       "p": 1.0
+       "json_only": 2,
+       "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 591.5,
-       "median_diff": 843,
-       "wilcoxon_p": 0.5
+       "mean_diff": 509.6666666666667,
+       "median_diff": 346,
+       "wilcoxon_p": 0.25
       },
       "named_fields": {
-       "n": 1,
+       "n": 2,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.7934506882081973
+       "hi": 0.6576197760453506
       }
      },
      "accp_style": {
-      "n": 2,
+      "n": 3,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.6576197760453506,
-      "input_tokens": 12833,
+      "hi": 0.5614970356393196,
+      "input_tokens": 17323,
       "tokens_per_correct": null,
-      "mean_input_tokens": 6416.5,
+      "mean_input_tokens": 5774.333333333333,
       "max_tokens_stops": 0,
-      "output_tokens": 14,
-      "mean_output_tokens": 7.0,
+      "output_tokens": 25,
+      "mean_output_tokens": 8.333333333333334,
       "median_output_tokens_finished": 11,
       "total_tokens_per_correct": null,
-      "finished": 2,
+      "finished": 3,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.6576197760453506,
-      "wrong_finished": 2,
-      "mean_latency_s": 93.398,
+      "acc_if_finished_hi": 0.5614970356393196,
+      "wrong_finished": 3,
+      "mean_latency_s": 62.553333333333335,
       "strata": {
        "literal": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        },
        "delta": {
         "n": 1,
@@ -371,7 +371,7 @@
         "k": 0
        },
        "research": {
-        "n": 1,
+        "n": 2,
         "k": 0
        }
       },
@@ -380,50 +380,50 @@
       ],
       "vs_json_compact": {
        "fmt_only": 0,
-       "json_only": 1,
-       "p": 1.0
+       "json_only": 2,
+       "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -187.0,
+       "mean_diff": -174.33333333333334,
        "median_diff": -152,
-       "wilcoxon_p": 0.5
+       "wilcoxon_p": 0.25
       },
       "named_fields": {
-       "n": 1,
+       "n": 2,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.7934506882081973
+       "hi": 0.6576197760453506
       }
      },
      "scap": {
-      "n": 2,
+      "n": 3,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.6576197760453506,
-      "input_tokens": 8173,
+      "hi": 0.5614970356393196,
+      "input_tokens": 11820,
       "tokens_per_correct": null,
-      "mean_input_tokens": 4086.5,
+      "mean_input_tokens": 3940.0,
       "max_tokens_stops": 0,
-      "output_tokens": 1467,
-      "mean_output_tokens": 733.5,
-      "median_output_tokens_finished": 834,
+      "output_tokens": 2087,
+      "mean_output_tokens": 695.6666666666666,
+      "median_output_tokens_finished": 633,
       "total_tokens_per_correct": null,
-      "finished": 2,
+      "finished": 3,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.6576197760453506,
-      "wrong_finished": 2,
-      "mean_latency_s": 57.1815,
+      "acc_if_finished_hi": 0.5614970356393196,
+      "wrong_finished": 3,
+      "mean_latency_s": 53.589666666666666,
       "strata": {
        "literal": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        },
        "delta": {
         "n": 1,
@@ -450,7 +450,7 @@
         "k": 0
        },
        "research": {
-        "n": 1,
+        "n": 2,
         "k": 0
        }
       },
@@ -459,50 +459,50 @@
       ],
       "vs_json_compact": {
        "fmt_only": 0,
-       "json_only": 1,
-       "p": 1.0
+       "json_only": 2,
+       "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1790.5,
-       "median_diff": -172,
-       "wilcoxon_p": 0.5
+       "mean_diff": -1321.3333333333333,
+       "median_diff": -383,
+       "wilcoxon_p": 0.25
       },
       "named_fields": {
-       "n": 1,
+       "n": 2,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.7934506882081973
+       "hi": 0.6576197760453506
       }
      },
      "scap_alias": {
-      "n": 2,
+      "n": 3,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.6576197760453506,
-      "input_tokens": 7688,
+      "hi": 0.5614970356393196,
+      "input_tokens": 11132,
       "tokens_per_correct": null,
-      "mean_input_tokens": 3844.0,
+      "mean_input_tokens": 3710.6666666666665,
       "max_tokens_stops": 0,
-      "output_tokens": 3115,
-      "mean_output_tokens": 1557.5,
-      "median_output_tokens_finished": 2385,
+      "output_tokens": 3605,
+      "mean_output_tokens": 1201.6666666666667,
+      "median_output_tokens_finished": 730,
       "total_tokens_per_correct": null,
-      "finished": 2,
+      "finished": 3,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.6576197760453506,
-      "wrong_finished": 2,
-      "mean_latency_s": 76.0335,
+      "acc_if_finished_hi": 0.5614970356393196,
+      "wrong_finished": 3,
+      "mean_latency_s": 56.855999999999995,
       "strata": {
        "literal": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        },
        "delta": {
         "n": 1,
@@ -529,7 +529,7 @@
         "k": 0
        },
        "research": {
-        "n": 1,
+        "n": 2,
         "k": 0
        }
       },
@@ -538,50 +538,50 @@
       ],
       "vs_json_compact": {
        "fmt_only": 0,
-       "json_only": 1,
-       "p": 1.0
+       "json_only": 2,
+       "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1209.0,
-       "median_diff": 1176,
-       "wilcoxon_p": 1.0
+       "mean_diff": -1044.6666666666667,
+       "median_diff": -716,
+       "wilcoxon_p": 0.75
       },
       "named_fields": {
-       "n": 1,
+       "n": 2,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.7934506882081973
+       "hi": 0.6576197760453506
       }
      },
      "scap_guided": {
-      "n": 2,
+      "n": 3,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.6576197760453506,
-      "input_tokens": 8617,
+      "hi": 0.5614970356393196,
+      "input_tokens": 12486,
       "tokens_per_correct": null,
-      "mean_input_tokens": 4308.5,
+      "mean_input_tokens": 4162.0,
       "max_tokens_stops": 0,
-      "output_tokens": 1267,
-      "mean_output_tokens": 633.5,
-      "median_output_tokens_finished": 900,
+      "output_tokens": 1948,
+      "mean_output_tokens": 649.3333333333334,
+      "median_output_tokens_finished": 681,
       "total_tokens_per_correct": null,
-      "finished": 2,
+      "finished": 3,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.6576197760453506,
-      "wrong_finished": 2,
-      "mean_latency_s": 156.108,
+      "acc_if_finished_hi": 0.5614970356393196,
+      "wrong_finished": 3,
+      "mean_latency_s": 111.96499999999999,
       "strata": {
        "literal": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        },
        "delta": {
         "n": 1,
@@ -608,7 +608,7 @@
         "k": 0
        },
        "research": {
-        "n": 1,
+        "n": 2,
         "k": 0
        }
       },
@@ -617,25 +617,25 @@
       ],
       "vs_json_compact": {
        "fmt_only": 0,
-       "json_only": 1,
-       "p": 1.0
+       "json_only": 2,
+       "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1668.5,
-       "median_diff": 116,
-       "wilcoxon_p": 1.0
+       "mean_diff": -1145.6666666666667,
+       "median_diff": -100,
+       "wilcoxon_p": 0.75
       },
       "named_fields": {
-       "n": 1,
+       "n": 2,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.7934506882081973
+       "hi": 0.6576197760453506
       }
      }
     },
     "strata_counts": {
-     "literal": 1,
+     "literal": 2,
      "delta": 1,
      "alias": 0
     }
