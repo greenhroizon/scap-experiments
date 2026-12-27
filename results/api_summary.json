@@ -4,34 +4,34 @@
    "model": "google/gemma-4-31b-it:free",
    "file": "reading_openrouter_google_gemma-4-31b-it-free__run2.jsonl",
    "provider": "openrouter",
-   "n_records": 388,
+   "n_records": 405,
    "models_reported": [
     "google/gemma-4-31b-it:free"
    ],
    "plain": {
-    "questions": 7,
+    "questions": 8,
     "formats": {
      "json_pretty": {
-      "n": 7,
+      "n": 8,
       "k": 5,
-      "acc": 0.7142857142857143,
-      "lo": 0.3589344495310541,
-      "hi": 0.9177810767507166,
-      "input_tokens": 66483,
-      "tokens_per_correct": 13296.6,
-      "mean_input_tokens": 9497.57142857143,
+      "acc": 0.625,
+      "lo": 0.30574239265377096,
+      "hi": 0.8631557152608771,
+      "input_tokens": 72701,
+      "tokens_per_correct": 14540.2,
+      "mean_input_tokens": 9087.625,
       "max_tokens_stops": 0,
-      "output_tokens": 53,
-      "mean_output_tokens": 7.571428571428571,
-      "median_output_tokens_finished": 8,
-      "total_tokens_per_correct": 13307.2,
-      "finished": 7,
+      "output_tokens": 64,
+      "mean_output_tokens": 8.0,
+      "median_output_tokens_finished": 10,
+      "total_tokens_per_correct": 14553.0,
+      "finished": 8,
       "correct_if_finished": 5,
-      "acc_if_finished": 0.7142857142857143,
-      "acc_if_finished_lo": 0.3589344495310541,
-      "acc_if_finished_hi": 0.9177810767507166,
-      "wrong_finished": 2,
-      "mean_latency_s": 76.85685714285715,
+      "acc_if_finished": 0.625,
+      "acc_if_finished_lo": 0.30574239265377096,
+      "acc_if_finished_hi": 0.8631557152608771,
+      "wrong_finished": 3,
+      "mean_latency_s": 82.922375,
       "strata": {
        "literal": {
         "n": 3,
@@ -48,11 +48,11 @@
         "hi": 0.9385080559790691
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -65,7 +65,7 @@
         "k": 1
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 3
        }
       },
@@ -78,39 +78,39 @@
        "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 3242.285714285714,
+       "mean_diff": 3082.5,
        "median_diff": 2271,
-       "wilcoxon_p": 0.015625
+       "wilcoxon_p": 0.0078125
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 3,
-       "acc": 0.75,
-       "lo": 0.3006418400969081,
-       "hi": 0.954412739704631
+       "acc": 0.6,
+       "lo": 0.23072427940911855,
+       "hi": 0.8823792268590028
       }
      },
      "json_compact": {
-      "n": 7,
+      "n": 8,
       "k": 3,
-      "acc": 0.42857142857142855,
-      "lo": 0.15821985399244537,
-      "hi": 0.7495416372469643,
-      "input_tokens": 43783,
-      "tokens_per_correct": 14594.333333333334,
-      "mean_input_tokens": 6254.714285714285,
+      "acc": 0.375,
+      "lo": 0.13684428473912286,
+      "hi": 0.694257607346229,
+      "input_tokens": 48037,
+      "tokens_per_correct": 16012.333333333334,
+      "mean_input_tokens": 6004.625,
       "max_tokens_stops": 0,
-      "output_tokens": 57,
-      "mean_output_tokens": 8.142857142857142,
-      "median_output_tokens_finished": 8,
-      "total_tokens_per_correct": 14613.333333333334,
-      "finished": 7,
+      "output_tokens": 68,
+      "mean_output_tokens": 8.5,
+      "median_output_tokens_finished": 10,
+      "total_tokens_per_correct": 16035.0,
+      "finished": 8,
       "correct_if_finished": 3,
-      "acc_if_finished": 0.42857142857142855,
-      "acc_if_finished_lo": 0.15821985399244537,
-      "acc_if_finished_hi": 0.7495416372469643,
-      "wrong_finished": 4,
-      "mean_latency_s": 110.37828571428572,
+      "acc_if_finished": 0.375,
+      "acc_if_finished_lo": 0.13684428473912286,
+      "acc_if_finished_hi": 0.694257607346229,
+      "wrong_finished": 5,
+      "mean_latency_s": 112.272375,
       "strata": {
        "literal": {
         "n": 3,
@@ -127,11 +127,11 @@
         "hi": 0.7923404011921757
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -144,7 +144,7 @@
         "k": 1
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 1
        }
       },
@@ -152,34 +152,34 @@
        "google/gemma-4-31b-it:free"
       ],
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 2,
-       "acc": 0.5,
-       "lo": 0.15003898774401986,
-       "hi": 0.8499610122559802
+       "acc": 0.4,
+       "lo": 0.11762077314099711,
+       "hi": 0.7692757205908813
       }
      },
      "natural_language": {
-      "n": 7,
-      "k": 6,
-      "acc": 0.8571428571428571,
-      "lo": 0.486872167860775,
-      "hi": 0.9743203759421759,
-      "input_tokens": 51201,
-      "tokens_per_correct": 8533.5,
-      "mean_input_tokens": 7314.428571428572,
+      "n": 8,
+      "k": 7,
+      "acc": 0.875,
+      "lo": 0.5291118149439162,
+      "hi": 0.9775825088000281,
+      "input_tokens": 55963,
+      "tokens_per_correct": 7994.714285714285,
+      "mean_input_tokens": 6995.375,
       "max_tokens_stops": 0,
-      "output_tokens": 54,
-      "mean_output_tokens": 7.714285714285714,
-      "median_output_tokens_finished": 8,
-      "total_tokens_per_correct": 8542.5,
-      "finished": 7,
-      "correct_if_finished": 6,
-      "acc_if_finished": 0.8571428571428571,
-      "acc_if_finished_lo": 0.486872167860775,
-      "acc_if_finished_hi": 0.9743203759421759,
+      "output_tokens": 65,
+      "mean_output_tokens": 8.125,
+      "median_output_tokens_finished": 10,
+      "total_tokens_per_correct": 8004.0,
+      "finished": 8,
+      "correct_if_finished": 7,
+      "acc_if_finished": 0.875,
+      "acc_if_finished_lo": 0.5291118149439162,
+      "acc_if_finished_hi": 0.9775825088000281,
       "wrong_finished": 1,
-      "mean_latency_s": 49.33971428571429,
+      "mean_latency_s": 58.9035,
       "strata": {
        "literal": {
         "n": 3,
@@ -196,10 +196,10 @@
         "hi": 1.0
        },
        "alias": {
-        "n": 1,
-        "k": 1,
+        "n": 2,
+        "k": 2,
         "acc": 1.0,
-        "lo": 0.2065493117918027,
+        "lo": 0.3423802239546494,
         "hi": 1.0
        }
       },
@@ -213,52 +213,52 @@
         "k": 2
        },
        "research": {
-        "n": 3,
-        "k": 2
+        "n": 4,
+        "k": 3
        }
       },
       "models_reported": [
        "google/gemma-4-31b-it:free"
       ],
       "vs_json_compact": {
-       "fmt_only": 3,
+       "fmt_only": 4,
        "json_only": 0,
-       "p": 0.25
+       "p": 0.125
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 1059.2857142857142,
+       "mean_diff": 990.375,
        "median_diff": 754,
-       "wilcoxon_p": 0.015625
+       "wilcoxon_p": 0.0078125
       },
       "named_fields": {
-       "n": 4,
-       "k": 3,
-       "acc": 0.75,
-       "lo": 0.3006418400969081,
-       "hi": 0.954412739704631
+       "n": 5,
+       "k": 4,
+       "acc": 0.8,
+       "lo": 0.375534627029995,
+       "hi": 0.9637758917743693
       }
      },
      "aacp_style": {
-      "n": 7,
+      "n": 8,
       "k": 1,
-      "acc": 0.14285714285714285,
-      "lo": 0.025679624057823897,
-      "hi": 0.5131278321392249,
-      "input_tokens": 47492,
-      "tokens_per_correct": 47492.0,
-      "mean_input_tokens": 6784.571428571428,
+      "acc": 0.125,
+      "lo": 0.022417491199971912,
+      "hi": 0.47088818505608376,
+      "input_tokens": 52083,
+      "tokens_per_correct": 52083.0,
+      "mean_input_tokens": 6510.375,
       "max_tokens_stops": 0,
-      "output_tokens": 51,
-      "mean_output_tokens": 7.285714285714286,
+      "output_tokens": 62,
+      "mean_output_tokens": 7.75,
       "median_output_tokens_finished": 8,
-      "total_tokens_per_correct": 47543.0,
-      "finished": 7,
+      "total_tokens_per_correct": 52145.0,
+      "finished": 8,
       "correct_if_finished": 1,
-      "acc_if_finished": 0.14285714285714285,
-      "acc_if_finished_lo": 0.025679624057823897,
-      "acc_if_finished_hi": 0.5131278321392249,
-      "wrong_finished": 6,
-      "mean_latency_s": 91.41157142857142,
+      "acc_if_finished": 0.125,
+      "acc_if_finished_lo": 0.022417491199971912,
+      "acc_if_finished_hi": 0.47088818505608376,
+      "wrong_finished": 7,
+      "mean_latency_s": 81.68875,
       "strata": {
        "literal": {
         "n": 3,
@@ -275,11 +275,11 @@
         "hi": 0.5614970356393196
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -292,7 +292,7 @@
         "k": 1
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 0
        }
       },
@@ -305,39 +305,39 @@
        "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": 529.0,
+       "mean_diff": 505.0,
        "median_diff": 370,
-       "wilcoxon_p": 0.015625
+       "wilcoxon_p": 0.0078125
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 1,
-       "acc": 0.25,
-       "lo": 0.04558726029536886,
-       "hi": 0.6993581599030918
+       "acc": 0.2,
+       "lo": 0.03622410822563066,
+       "hi": 0.6244653729700049
       }
      },
      "accp_style": {
-      "n": 7,
+      "n": 8,
       "k": 1,
-      "acc": 0.14285714285714285,
-      "lo": 0.025679624057823897,
-      "hi": 0.5131278321392249,
-      "input_tokens": 42616,
-      "tokens_per_correct": 42616.0,
-      "mean_input_tokens": 6088.0,
+      "acc": 0.125,
+      "lo": 0.022417491199971912,
+      "hi": 0.47088818505608376,
+      "input_tokens": 46736,
+      "tokens_per_correct": 46736.0,
+      "mean_input_tokens": 5842.0,
       "max_tokens_stops": 0,
-      "output_tokens": 47,
-      "mean_output_tokens": 6.714285714285714,
-      "median_output_tokens_finished": 8,
-      "total_tokens_per_correct": 42663.0,
-      "finished": 7,
+      "output_tokens": 58,
+      "mean_output_tokens": 7.25,
+      "median_output_tokens_finished": 10,
+      "total_tokens_per_correct": 46794.0,
+      "finished": 8,
       "correct_if_finished": 1,
-      "acc_if_finished": 0.14285714285714285,
-      "acc_if_finished_lo": 0.025679624057823897,
-      "acc_if_finished_hi": 0.5131278321392249,
-      "wrong_finished": 6,
-      "mean_latency_s": 84.33185714285715,
+      "acc_if_finished": 0.125,
+      "acc_if_finished_lo": 0.022417491199971912,
+      "acc_if_finished_hi": 0.47088818505608376,
+      "wrong_finished": 7,
+      "mean_latency_s": 73.908875,
       "strata": {
        "literal": {
         "n": 3,
@@ -354,11 +354,11 @@
         "hi": 0.5614970356393196
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -371,7 +371,7 @@
         "k": 1
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 0
        }
       },
@@ -384,39 +384,39 @@
        "p": 0.5
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -168.14285714285714,
-       "median_diff": -151,
-       "wilcoxon_p": 0.015625
+       "mean_diff": -163.875,
+       "median_diff": -149,
+       "wilcoxon_p": 0.0078125
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 1,
-       "acc": 0.25,
-       "lo": 0.04558726029536886,
-       "hi": 0.6993581599030918
+       "acc": 0.2,
+       "lo": 0.03622410822563066,
+       "hi": 0.6244653729700049
       }
      },
      "scap": {
-      "n": 7,
+      "n": 8,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.35433043867586833,
-      "input_tokens": 27483,
+      "hi": 0.3244075683414076,
+      "input_tokens": 30795,
       "tokens_per_correct": null,
-      "mean_input_tokens": 3926.1428571428573,
+      "mean_input_tokens": 3849.375,
       "max_tokens_stops": 0,
-      "output_tokens": 6885,
-      "mean_output_tokens": 983.5714285714286,
-      "median_output_tokens_finished": 633,
+      "output_tokens": 7855,
+      "mean_output_tokens": 981.875,
+      "median_output_tokens_finished": 834,
       "total_tokens_per_correct": null,
-      "finished": 7,
+      "finished": 8,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.35433043867586833,
-      "wrong_finished": 7,
-      "mean_latency_s": 55.84742857142857,
+      "acc_if_finished_hi": 0.3244075683414076,
+      "wrong_finished": 8,
+      "mean_latency_s": 53.96875,
       "strata": {
        "literal": {
         "n": 3,
@@ -433,11 +433,11 @@
         "hi": 0.5614970356393196
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -450,7 +450,7 @@
         "k": 0
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 0
        }
       },
@@ -463,39 +463,39 @@
        "p": 0.25
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1353.142857142857,
-       "median_diff": -405,
+       "mean_diff": -1181.875,
+       "median_diff": -383,
        "wilcoxon_p": 0.109375
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.4898908403969213
+       "hi": 0.43448246865939283
       }
      },
      "scap_alias": {
-      "n": 7,
+      "n": 8,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.35433043867586833,
-      "input_tokens": 26087,
+      "hi": 0.3244075683414076,
+      "input_tokens": 29211,
       "tokens_per_correct": null,
-      "mean_input_tokens": 3726.714285714286,
+      "mean_input_tokens": 3651.375,
       "max_tokens_stops": 0,
-      "output_tokens": 8393,
-      "mean_output_tokens": 1199.0,
-      "median_output_tokens_finished": 730,
+      "output_tokens": 15435,
+      "mean_output_tokens": 1929.375,
+      "median_output_tokens_finished": 1983,
       "total_tokens_per_correct": null,
-      "finished": 7,
+      "finished": 8,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.35433043867586833,
-      "wrong_finished": 7,
-      "mean_latency_s": 89.92185714285714,
+      "acc_if_finished_hi": 0.3244075683414076,
+      "wrong_finished": 8,
+      "mean_latency_s": 106.928375,
       "strata": {
        "literal": {
         "n": 3,
@@ -512,11 +512,11 @@
         "hi": 0.5614970356393196
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -529,7 +529,7 @@
         "k": 0
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 0
        }
       },
@@ -542,39 +542,39 @@
        "p": 0.25
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1337.142857142857,
-       "median_diff": -724,
-       "wilcoxon_p": 0.15625
+       "mean_diff": -432.375,
+       "median_diff": -716,
+       "wilcoxon_p": 0.546875
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.4898908403969213
+       "hi": 0.43448246865939283
       }
      },
      "scap_guided": {
-      "n": 7,
+      "n": 8,
       "k": 0,
       "acc": 0.0,
       "lo": 0.0,
-      "hi": 0.35433043867586833,
-      "input_tokens": 29037,
+      "hi": 0.3244075683414076,
+      "input_tokens": 32571,
       "tokens_per_correct": null,
-      "mean_input_tokens": 4148.142857142857,
+      "mean_input_tokens": 4071.375,
       "max_tokens_stops": 0,
-      "output_tokens": 5484,
-      "mean_output_tokens": 783.4285714285714,
-      "median_output_tokens_finished": 646,
+      "output_tokens": 6362,
+      "mean_output_tokens": 795.25,
+      "median_output_tokens_finished": 681,
       "total_tokens_per_correct": null,
-      "finished": 7,
+      "finished": 8,
       "correct_if_finished": 0,
       "acc_if_finished": 0.0,
       "acc_if_finished_lo": 0.0,
-      "acc_if_finished_hi": 0.35433043867586833,
-      "wrong_finished": 7,
-      "mean_latency_s": 89.08457142857142,
+      "acc_if_finished_hi": 0.3244075683414076,
+      "wrong_finished": 8,
+      "mean_latency_s": 88.6975,
       "strata": {
        "literal": {
         "n": 3,
@@ -591,11 +591,11 @@
         "hi": 0.5614970356393196
        },
        "alias": {
-        "n": 1,
+        "n": 2,
         "k": 0,
         "acc": 0.0,
         "lo": 0.0,
-        "hi": 0.7934506882081973
+        "hi": 0.6576197760453506
        }
       },
       "per_workload": {
@@ -608,7 +608,7 @@
         "k": 0
        },
        "research": {
-        "n": 3,
+        "n": 4,
         "k": 0
        }
       },
@@ -621,23 +621,23 @@
        "p": 0.25
       },
       "tokens_vs_json_compact": {
-       "mean_diff": -1331.2857142857142,
-       "median_diff": -129,
-       "wilcoxon_p": 0.21875
+       "mean_diff": -1146.5,
+       "median_diff": -100,
+       "wilcoxon_p": 0.3828125
       },
       "named_fields": {
-       "n": 4,
+       "n": 5,
        "k": 0,
        "acc": 0.0,
        "lo": 0.0,
-       "hi": 0.4898908403969213
+       "hi": 0.43448246865939283
       }
      }
     },
     "strata_counts": {
      "literal": 3,
      "delta": 3,
-     "alias": 1
+     "alias": 2
     }
    },
    "numbered": {
